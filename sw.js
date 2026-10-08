@@ -1,7 +1,7 @@
 /* STOPICANTGROW — offline support
    Bump CACHE when you upload a new index.html, or phones may keep serving
    the old one from cache. */
-const CACHE = "growth-v5";
+const CACHE = "growth-v7";
 const SHELL = [
   "./",
   "./index.html",

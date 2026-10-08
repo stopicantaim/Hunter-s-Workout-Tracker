@@ -4,21 +4,15 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="GROWTH"/>
-<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#080a10"/>
 <link rel="manifest" href="manifest.json"/>
 <link rel="apple-touch-icon" href="icons/icon-180.png"/>
-<meta name="theme-color" content="#080a10"/>
 <title>GROWTH</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="window.__sbFailed=true"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-@property --ph{syntax:'<color>';inherits:true;initial-value:#10b981}
-@property --ph2{syntax:'<color>';inherits:true;initial-value:#059669}
-@property --ph-bg{syntax:'<color>';inherits:true;initial-value:#071f14}
-@property --ph-border{syntax:'<color>';inherits:true;initial-value:#0d3d26}
-@property --pct{syntax:'<number>';inherits:true;initial-value:100}
 :root{
   --bg:#080a10;--bg2:#0d1018;--card:#13161f;--card2:#191d29;
   --border:#1f2436;--border2:#2a3048;
@@ -66,26 +60,7 @@ body.t-plum{
   --border:#291f3a;--border2:#372a4c;
   --text:#f0ecf8;--sub:#7a6d94;--mute:#3b3050;
 }
-/* Rose — dark pink */
-body.t-rose{
-  --bg:#120910;--bg2:#1a0d17;--card:#231121;--card2:#2d172b;
-  --border:#3a1f36;--border2:#4d2a48;
-  --text:#f9ecf5;--sub:#96768c;--mute:#4a3145;
-}
-/* Rose keeps a pink accent whatever the phase, otherwise it reads as a
-   pink background with green buttons. */
-body.t-rose.phase-cut     {--ph:#ec4899;--ph2:#db2777;--ph-bg:#2a1020;--ph-border:#5a2440}
-body.t-rose.phase-bulk    {--ph:#f472b6;--ph2:#ec4899;--ph-bg:#2a1020;--ph-border:#5a2440}
-body.t-rose.phase-maintain{--ph:#f9a8d4;--ph2:#f472b6;--ph-bg:#2a1020;--ph-border:#5a2440}
-/* Blossom — light pink */
-body.t-blossom{
-  --bg:#fdf4f8;--bg2:#f8e9f0;--card:#ffffff;--card2:#fdf2f7;
-  --border:#f0d8e4;--border2:#e0bcd0;
-  --text:#2a1620;--sub:#8a6b7a;--mute:#e8ccd9;
-}
-/* Paper — light.
-   Blossom used to be listed here too, which silently wiped its own pink
-   palette a few lines above. */
+/* Paper — light */
 body.t-paper{
   --bg:#f4f5f7;--bg2:#eceef1;--card:#ffffff;--card2:#f5f6f8;
   --border:#dcdfe5;--border2:#c6cad3;
@@ -98,16 +73,12 @@ body.phase-bulk    {--ph:#f59f00;--ph2:#d97706;--ph-bg:#1c1200;--ph-border:#3d29
 body.phase-maintain{--ph:#60a5fa;--ph2:#3b82f6;--ph-bg:#071428;--ph-border:#1a3060}
 
 /* light theme needs lighter accent tints so text stays readable */
-body.t-paper.phase-cut{--ph:#15803d;--ph2:#166534;--ph-bg:#e6f4ea;--ph-border:#bde5c8}
-body.t-blossom.phase-bulk{--ph:#db2777;--ph2:#be185d;--ph-bg:#fce7f3;--ph-border:#f5c2dd}
-body.t-blossom.phase-maintain{--ph:#e05297;--ph2:#c93b80;--ph-bg:#fce7f3;--ph-border:#f5c2dd}
-body.t-blossom.phase-cut{--ph:#db2777;--ph2:#be185d;--ph-bg:#fce7f3;--ph-border:#f5c2dd}
+body.t-paper.phase-cut     {--ph:#059669;--ph2:#047857;--ph-bg:#e6f7f0;--ph-border:#a7e3cd}
 body.t-paper.phase-bulk    {--ph:#b45309;--ph2:#92400e;--ph-bg:#fdf3e3;--ph-border:#f0d3a0}
 body.t-paper.phase-maintain{--ph:#2563eb;--ph2:#1d4ed8;--ph-bg:#e8f0fe;--ph-border:#b6cdf8}
 
 /* light theme: soften things that assume a dark surface */
-body.t-paper .hero-card,
-body.t-blossom .hero-card{background:var(--ph-bg)}
+body.t-paper .hero-card{background:var(--ph-bg)}
 body.t-paper .hero-weight{color:#151821}
 body.t-paper .hero-prog-track{background:rgba(0,0,0,.10)}
 body.t-paper .hero-spark{border-top-color:rgba(0,0,0,.08)}
@@ -304,29 +275,17 @@ body.t-paper .warn-box{background:#fdecec;border-color:#f3b7b7;color:#b91c1c}
 .rest-bar-fill.low{background:#ef4444}
 .rest-bar-skip{background:none;border:none;color:var(--sub);font-size:11px;font-weight:700;cursor:pointer;padding:0;margin-top:5px;display:block}
 
-/* circular rest timer ring — replaces the linear bar */
-.rest-bar-top2{display:flex;align-items:center;gap:12px}
-.rest-bar-info{flex:1;min-width:0}
-.rest-ring-wrap{position:relative;width:56px;height:56px;flex-shrink:0}
-.rest-ring{
-  --ring-c:var(--ph);
-  width:100%;height:100%;border-radius:50%;
-  background:conic-gradient(var(--ring-c) calc(var(--pct)*3.6deg), var(--mute) 0deg);
-}
-.rest-ring.low{--ring-c:#ef4444}
-.rest-ring-inner{
-  position:absolute;inset:5px;border-radius:50%;background:var(--bg2);
-  display:flex;align-items:center;justify-content:center;
-}
-.rest-ring-inner .rest-bar-time{font-size:12px}
-
 /* phase switcher */
 .phase-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:4px}
 .ph-btn{background:var(--card);border:2px solid var(--border);border-radius:var(--r);padding:14px 8px;text-align:center;cursor:pointer;transition:all .2s}
-.ph-btn.cut.on,.ph-btn.bulk.on,.ph-btn.maintain.on{border-color:var(--ph);background:var(--ph-bg)}
+.ph-btn.cut.on{border-color:#10b981;background:#071f14}
+.ph-btn.bulk.on{border-color:#f59f00;background:#1c1200}
+.ph-btn.maintain.on{border-color:#60a5fa;background:#071428}
 .ph-name{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--sub)}
 .ph-desc{font-size:11px;color:var(--sub);margin-top:3px}
-.ph-btn.cut.on .ph-name,.ph-btn.bulk.on .ph-name,.ph-btn.maintain.on .ph-name{color:var(--ph)}
+.ph-btn.cut.on .ph-name{color:#10b981}
+.ph-btn.bulk.on .ph-name{color:#f59f00}
+.ph-btn.maintain.on .ph-name{color:#60a5fa}
 
 .fcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px}
 .ftitle{font-size:14px;font-weight:800;margin-bottom:13px}
@@ -905,15 +864,6 @@ body.t-paper .warn-box{background:#fdecec;border-color:#f3b7b7;color:#b91c1c}
   100% { transform: scale(1); }
 }
 
-/* odometer-style digit roll used by animateNum — only digit characters flip,
-   punctuation/units stay static so "184.6 lb" doesn't jitter as a whole */
-.odo-ch{display:inline-block}
-@keyframes odoFlip{
-  0%{transform:translateY(-55%) scale(.9);opacity:0}
-  55%{transform:translateY(8%) scale(1.04);opacity:1}
-  100%{transform:translateY(0) scale(1)}
-}
-
 .day-done{transition:background .2s}
 .day-done.bump{animation:doneBump .35s cubic-bezier(.34,1.56,.64,1)}
 @keyframes doneBump{
@@ -948,18 +898,6 @@ body.t-paper .warn-box{background:#fdecec;border-color:#f3b7b7;color:#b91c1c}
 .pcard-sub{font-size:11px;font-weight:700;color:var(--sub);text-align:right}
 .pcard canvas{width:100%;display:block}
 .pchart-empty{text-align:center;padding:18px 6px;font-size:12px;color:var(--sub)}
-
-/* touch/drag scrubbing on trend charts */
-canvas.scrubbable{touch-action:pan-y;cursor:crosshair}
-.chart-scrub-tip{
-  position:fixed;z-index:999;pointer-events:none;
-  background:var(--card);color:var(--text);border:1px solid var(--border2);
-  border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;
-  box-shadow:0 6px 18px rgba(0,0,0,.3);
-  transform:translate(-50%,-125%);
-  opacity:0;transition:opacity .12s ease;white-space:nowrap;
-}
-.chart-scrub-tip.on{opacity:1}
 .pchart-legend{display:flex;gap:14px;margin-top:8px;font-size:10px;color:var(--sub);align-items:center}
 .pchart-legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .lg-line{background:var(--ph)}
@@ -1036,8 +974,6 @@ canvas.scrubbable{touch-action:pan-y;cursor:crosshair}
 /* ── set tag button ── */
 .set-row{grid-template-columns:24px 1fr 1fr 32px 36px !important}
 .set-hdr{grid-template-columns:24px 1fr 1fr 32px 36px !important}
-.set-row.bw-only{grid-template-columns:24px 1fr 32px 36px !important}
-.set-hdr.bw-only{grid-template-columns:24px 1fr 32px 36px !important}
 .set-tag-btn{
   width:30px;height:34px;border-radius:7px;
   border:1px solid var(--border2);background:var(--bg);
@@ -1169,7 +1105,6 @@ canvas.scrubbable{touch-action:pan-y;cursor:crosshair}
 .pcard.acc-strength{--accent:#3b82f6}
 .pcard.acc-volume  {--accent:#a78bfa}
 .pcard.acc-heat    {--accent:#f59f00}
-.pcard.acc-steps   {--accent:#06b6d4}
 .pcard.acc-pr      {--accent:#fbbf24}
 .pcard{border-top:1px solid var(--border);position:relative;overflow:hidden}
 .pcard::before{
@@ -1244,19 +1179,15 @@ canvas.scrubbable{touch-action:pan-y;cursor:crosshair}
 .theme-tick{font-size:13px;font-weight:900;color:var(--ph);width:14px;text-align:right;flex-shrink:0}
 
 /* ── Paper refinements ── */
-body.t-paper .hero-wi-input,
-body.t-blossom .hero-wi-input{background:#fff;border-color:var(--ph-border);color:var(--text)}
+body.t-paper .hero-wi-input{background:#fff;border-color:var(--ph-border);color:var(--text)}
 body.t-paper .hero-wi-input::placeholder{color:#9aa2ae}
 body.t-paper .pchart-legend i.lg-band{background:rgba(0,0,0,.14)}
 body.t-paper .hero-streaks .streak-num{color:var(--sub)}
 body.t-paper .set-input{background:#fff}
 body.t-paper .frow2 input, body.t-paper .frow2 select,
-body.t-paper .frow input,
-body.t-blossom .frow2 input,body.t-blossom .frow2 select,body.t-blossom .frow input{background:#fff}
-body.t-paper .set-done-btn, body.t-paper .ex-chk,
-body.t-blossom .set-done-btn,body.t-blossom .ex-chk{background:#fff;border-color:var(--border2)}
-body.t-paper .set-done-btn.done, body.t-paper .ex-chk.done,
-body.t-blossom .set-done-btn.done,body.t-blossom .ex-chk.done{background:var(--ph-bg);border-color:var(--ph)}
+body.t-paper .frow input{background:#fff}
+body.t-paper .set-done-btn, body.t-paper .ex-chk{background:#fff;border-color:var(--border2)}
+body.t-paper .set-done-btn.done, body.t-paper .ex-chk.done{background:var(--ph-bg);border-color:var(--ph)}
 body.t-paper .set-tag-btn{background:#fff}
 body.t-paper .rpe-btn{background:#fff}
 body.t-paper .wk-btn{background:#fff;border-color:var(--border2)}
@@ -1264,8 +1195,7 @@ body.t-paper .wo-close{background:#fff;border-color:var(--border2)}
 body.t-paper .prog-track,
 body.t-paper .goal-track,
 body.t-paper .lb-bar-track,
-body.t-paper .rest-bar-track,
-body.t-blossom .prog-track,body.t-blossom .goal-track,body.t-blossom .lb-bar-track,body.t-blossom .rest-bar-track{background:#dfe3e9}
+body.t-paper .rest-bar-track{background:#dfe3e9}
 body.t-paper .heat-daylabels{color:#98a0ad}
 body.t-paper .day-add-btn{background:#fff;border-color:var(--border2)}
 body.t-paper .plan-bar{background:#fff}
@@ -1512,110 +1442,6 @@ body:not(.t-paper) .wod-hist-tag.pr{background:#2d1f00;color:#fbbf24}
 /* mode-driven visibility */
 body.mode-lifting .crossfit-only{display:none !important}
 body.mode-crossfit .lifting-only{display:none !important}
-
-/* ═══════════════════════════════════════════════════════════════════
-   WEIGHT — motion that settles instead of snapping.
-   Everything here is inside a reduced-motion guard so anyone who has
-   asked their phone for less movement gets a still app.
-   ═══════════════════════════════════════════════════════════════════ */
-:root{
-  --spring:cubic-bezier(.34,1.4,.5,1);      /* slight overshoot, then settles */
-  --settle:cubic-bezier(.2,.8,.25,1);       /* heavy start, gentle landing */
-  --press:cubic-bezier(.3,.7,.4,1);
-}
-
-@media (prefers-reduced-motion: no-preference){
-
-  /* ── phase switch (cut/bulk/maintain) tints the whole UI smoothly ── */
-  body{transition:--ph .6s cubic-bezier(.4,0,.2,1), --ph2 .6s cubic-bezier(.4,0,.2,1),
-                  --ph-bg .6s cubic-bezier(.4,0,.2,1), --ph-border .6s cubic-bezier(.4,0,.2,1)}
-
-  /* ── rest ring sweeps smoothly between 250ms ticks instead of jumping ── */
-  .rest-ring{transition:--pct .24s linear}
-
-  /* ── digit-roll for animateNum's odometer spans ── */
-  .odo-digit.odo-flip{animation:odoFlip .3s cubic-bezier(.2,.85,.3,1)}
-
-  /* ── things you press push into the page ── */
-  .btn{transition:transform .16s var(--press),opacity .15s,box-shadow .2s var(--press);
-       box-shadow:0 2px 0 rgba(0,0,0,.28)}
-  .btn:active{transform:translateY(2px) scale(.994);box-shadow:0 0 0 rgba(0,0,0,.28);opacity:.92}
-
-  .set-done-btn{transition:transform .18s var(--spring),background .18s,border-color .18s,color .18s}
-  .set-done-btn:active{transform:scale(.86)}
-  .set-done-btn.done{animation:doneSettle .42s var(--spring)}
-  @keyframes doneSettle{
-    0%{transform:scale(.86)} 45%{transform:scale(1.14)} 100%{transform:scale(1)}
-  }
-
-  /* rows have mass: they compress, then come back */
-  .ex-main{transition:transform .18s var(--press),background .2s}
-  .ex-main.pressing{transform:scale(.985)}
-  .day-hdr{transition:transform .16s var(--press),filter .18s}
-  .day-hdr.pressing{transform:scale(.992)}
-
-  /* ── tab switching carries direction ── */
-  .page.on{animation:pageIn .34s var(--settle)}
-  @keyframes pageIn{
-    from{opacity:0;transform:translateY(10px) scale(.995)}
-    to{opacity:1;transform:none}
-  }
-
-  /* the bottom bar's active tab slides rather than jumps */
-  .tab{transition:color .2s var(--settle)}
-  .tab .ico,.tab svg{transition:transform .26s var(--spring)}
-  .tab.on .ico,.tab.on svg{transform:translateY(-2px) scale(1.06)}
-
-  /* numbers already settle via the app's own .num-settle — left alone */
-
-  /* ── cards arrive with a little inertia, staggered ── */
-  .fcard,.pcard,.dash-card,.hero-card{animation:cardIn .44s var(--settle) both}
-  @keyframes cardIn{
-    from{opacity:0;transform:translateY(14px)}
-    to{opacity:1;transform:none}
-  }
-
-  /* sheets rise with weight */
-  .modal-sheet{animation:sheetUp .38s var(--settle)}
-  @keyframes sheetUp{
-    from{transform:translateY(28px);opacity:0}
-    to{transform:none;opacity:1}
-  }
-
-  /* ── the workout overlay has heft coming up and going down ── */
-  #workout-overlay{transition:transform .38s var(--settle),opacity .28s}
-  #workout-overlay.closing{transform:translateY(100%);opacity:.6}
-
-  /* ── rest bar drains with a steady weight ── */
-  .rest-bar-fill{transition:width .95s linear}
-  .rest-bar-wrap.active{animation:restIn .34s var(--spring)}
-  @keyframes restIn{
-    from{opacity:0;transform:scaleY(.4)} to{opacity:1;transform:none}
-  }
-
-  /* ── chips and pills bounce very slightly when they turn on ── */
-  .seg button,.lift-chip,.dogchip,.ce-fmt{transition:transform .18s var(--spring),background .18s,border-color .18s,color .18s}
-  .seg button:active,.lift-chip:active{transform:scale(.95)}
-  .seg button.on,.lift-chip.on{animation:chipSettle .34s var(--spring)}
-  @keyframes chipSettle{0%{transform:scale(.95)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
-
-  /* ── inputs sink slightly when focused ── */
-  .in,.set-input{transition:border-color .18s,box-shadow .22s var(--settle),transform .18s var(--press)}
-  .set-input:focus{transform:scale(1.03)}
-}
-
-/* press feedback that's fine even with reduced motion */
-.btn,.set-done-btn,.seg button,.lift-chip{will-change:transform}
-
-/* ── daily steps ── */
-.steps-row{margin-top:10px}
-.steps-bar{height:6px;border-radius:99px;background:var(--mute);overflow:hidden}
-.steps-fill{height:100%;width:0;border-radius:99px;background:var(--ph);
-  transition:width .6s cubic-bezier(.2,.8,.25,1)}
-.steps-meta{display:flex;justify-content:space-between;align-items:baseline;
-  margin-top:6px;font-size:11px;color:var(--sub)}
-.steps-meta b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums}
-.steps-meta .hit{color:var(--ph)}
 </style>
 </head>
 <body class="t-paper phase-cut">
@@ -1945,27 +1771,6 @@ body.mode-crossfit .lifting-only{display:none !important}
         </div>
       </div>
 
-      <!-- STEPS -->
-      <div class="pcard acc-steps">
-        <div class="pcard-hdr">
-          <span class="pcard-title">Steps</span>
-          <span class="pcard-sub" id="ps-sub"></span>
-        </div>
-        <div class="hero-wi">
-          <input type="number" step="100" id="prog-st-w" class="hero-wi-input" placeholder="Log today's steps"/>
-          <button class="hero-wi-btn" id="prog-st-save">Log</button>
-        </div>
-        <div class="steps-row" id="steps-row">
-          <div class="steps-bar"><div class="steps-fill" id="steps-fill"></div></div>
-          <div class="steps-meta">
-            <span id="steps-today">No steps logged today</span>
-            <span id="steps-avg"></span>
-          </div>
-        </div>
-        <canvas id="ps-canvas" height="120"></canvas>
-        <div class="pchart-empty" id="ps-empty" style="display:none">Log a few days of steps to see a trend.</div>
-      </div>
-
       <!-- e1RM PROGRESSION -->
       <div class="pcard acc-strength">
         <div class="pcard-hdr">
@@ -2122,7 +1927,6 @@ body.mode-crossfit .lifting-only{display:none !important}
         <div class="frow2"><label>Protein (g)</label><input type="number" id="t-pro" placeholder="199"/></div>
         <div class="frow2"><label>Fat (g)</label><input type="number" id="t-fat" placeholder="75"/></div>
         <div class="frow2"><label>Net Carbs (g)</label><input type="number" id="t-carb" placeholder="199"/></div>
-        <div class="frow2"><label>Daily step goal</label><input type="number" id="t-steps" placeholder="10000"/></div>
         <button class="btn" id="t-save">Save Targets</button>
       </div>
       <div class="sh">Weekly Log</div>
@@ -2375,10 +2179,8 @@ function musclesForDay(day){
   if(ALL_GROUPS_DAYS.some(k=>key.includes(k)||label.includes(k))) return MUSCLE_GROUPS;
   const base = DAY_MUSCLES[day.key] || CLS_MUSCLES[day.cls];
   if(!base) return MUSCLE_GROUPS;
-  // Cardio, the functional list and anything they made themselves are
-  // available on every day — people finish a lifting session with a run,
-  // and hiding it behind the day type just looks like it isn't there.
-  return base.concat(["Cardio","Olympic & CrossFit","Benchmark WODs","My Exercises"]);
+  // always allow the functional list and anything they made themselves
+  return base.concat(["Olympic & CrossFit","My Exercises"]);
 }
 const EXERCISE_LIBRARY={
   Chest:[
@@ -2485,17 +2287,9 @@ const EXERCISE_LIBRARY={
   "Olympic & CrossFit":[
     {n:"Snatch",                  eq:"barbell",   sets:"5×2",  load:""},
     {n:"Power Snatch",            eq:"barbell",   sets:"5×3",  load:""},
-    {n:"Hang Power Snatch",       eq:"barbell",   sets:"5×3",  load:""},
-    {n:"Hang Snatch",             eq:"barbell",   sets:"5×2",  load:""},
-    {n:"Squat Snatch",            eq:"barbell",   sets:"5×2",  load:""},
-    {n:"Snatch Balance",          eq:"barbell",   sets:"4×3",  load:""},
-    {n:"Snatch Pull",             eq:"barbell",   sets:"4×3",  load:""},
-    {n:"Dumbbell Snatch",         eq:"dumbbell",  sets:"4×8",  load:""},
     {n:"Clean & Jerk",            eq:"barbell",   sets:"5×2",  load:""},
     {n:"Power Clean",             eq:"barbell",   sets:"5×3",  load:""},
     {n:"Hang Clean",              eq:"barbell",   sets:"5×3",  load:""},
-    {n:"Hang Power Clean",        eq:"barbell",   sets:"5×3",  load:""},
-    {n:"Squat Clean",             eq:"barbell",   sets:"5×2",  load:""},
     {n:"Front Squat",             eq:"barbell",   sets:"5×5",  load:""},
     {n:"Overhead Squat",          eq:"barbell",   sets:"4×5",  load:""},
     {n:"Push Jerk",               eq:"barbell",   sets:"5×3",  load:""},
@@ -2508,16 +2302,8 @@ const EXERCISE_LIBRARY={
     {n:"Burpee",                  eq:"bodyweight",sets:"3×15", load:""},
     {n:"Burpee Box Jump Over",    eq:"bodyweight",sets:"3×12", load:""},
     {n:"Toes-to-Bar",             eq:"bodyweight",sets:"3×12", load:""},
-    {n:"Knees-to-Elbows",         eq:"bodyweight",sets:"3×12", load:""},
-    {n:"GHD Sit-Up",              eq:"machine",   sets:"3×15", load:""},
     {n:"Chest-to-Bar Pull-Up",    eq:"bodyweight",sets:"4×8",  load:""},
     {n:"Muscle-Up",               eq:"bodyweight",sets:"4×4",  load:""},
-    {n:"Bar Muscle-Up",           eq:"bodyweight",sets:"4×4",  load:""},
-    {n:"Ring Dip",                eq:"bodyweight",sets:"4×8",  load:""},
-    {n:"Ring Row",                eq:"bodyweight",sets:"4×10", load:""},
-    {n:"Pistol Squat",            eq:"bodyweight",sets:"4×8",  load:""},
-    {n:"Air Squat",               eq:"bodyweight",sets:"3×25", load:""},
-    {n:"Walking Lunge",           eq:"bodyweight",sets:"3×20", load:""},
     {n:"Handstand Push-Up",       eq:"bodyweight",sets:"4×6",  load:""},
     {n:"Handstand Walk",          eq:"bodyweight",sets:"4×50ft",load:""},
     {n:"Wall Walk",               eq:"bodyweight",sets:"3×5",  load:""},
@@ -2534,20 +2320,6 @@ const EXERCISE_LIBRARY={
   "Benchmark WODs":[],
   "My Exercises":[],
   Cardio:[
-    {n:"Run",                      eq:"cardio",  sets:"1×30min",load:""},
-    {n:"Run (Outdoor)",            eq:"cardio",  sets:"1×30min",load:""},
-    {n:"Easy Run",                 eq:"cardio",  sets:"1×40min",load:""},
-    {n:"Long Run",                 eq:"cardio",  sets:"1×60min",load:""},
-    {n:"Tempo Run",                eq:"cardio",  sets:"1×25min",load:""},
-    {n:"Trail Run",                eq:"cardio",  sets:"1×45min",load:""},
-    {n:"Run — 400m",               eq:"cardio",  sets:"4×400m", load:""},
-    {n:"Run — 800m",               eq:"cardio",  sets:"3×800m", load:""},
-    {n:"Run — 1 Mile",             eq:"cardio",  sets:"1×1mi",  load:""},
-    {n:"Run — 5K",                 eq:"cardio",  sets:"1×5K",   load:""},
-    {n:"Sprint Intervals",         eq:"cardio",  sets:"8×100m", load:""},
-    {n:"Hill Sprints",             eq:"cardio",  sets:"8×30sec",load:""},
-    {n:"Walk (Outdoor)",           eq:"cardio",  sets:"1×45min",load:""},
-    {n:"Ruck / Weighted Walk",     eq:"cardio",  sets:"1×45min",load:""},
     {n:"Treadmill Run",            eq:"cardio",  sets:"1×45min",load:""},
     {n:"Treadmill Walk (Incline)", eq:"cardio",  sets:"1×60min",load:""},
     {n:"Elliptical",               eq:"cardio",  sets:"1×45min",load:""},
@@ -2557,17 +2329,6 @@ const EXERCISE_LIBRARY={
     {n:"Jump Rope",                eq:"cardio",  sets:"5×3min", load:""},
   ],
 };
-
-// name-based lookup (not a precomputed cache — EXERCISE_LIBRARY["My Exercises"]
-// and ["Benchmark WODs"] get populated after this point, so scan fresh each call)
-function isBodyweightExercise(name){
-  if(!name) return false;
-  for(const mg in EXERCISE_LIBRARY){
-    const hit = (EXERCISE_LIBRARY[mg]||[]).find(e=>e.n===name);
-    if(hit) return hit.eq==="bodyweight";
-  }
-  return false;
-}
 
 // ─── WORKOUT TEMPLATES ───────────────────────────────────────────────────────
 const TEMPLATES=[
@@ -3012,7 +2773,6 @@ function loadDataLocal(){
   };
   targets  = lsGet("targets")  || {cal:2264, pro:199, fat:75, carb:199};
   weighins = lsGet("weighins") || [];
-  steps    = lsGet("steps")    || [];
   liftLogs = lsGet("liftLogs") || [];
   goalMap  = lsGet("goals")    || {};
   checks  = lsGet("checks")  || {};
@@ -3072,7 +2832,6 @@ document.querySelectorAll(".tab").forEach(b=>{
 
 // ── DASHBOARD ─────────────────────────────────────────
 function renderDash(){
-  try{ renderSteps(); }catch(e){}
   const phase=plan.phase||"cut";
   applyPhase(phase);
 
@@ -3125,12 +2884,6 @@ function renderDash(){
   const dayN=Math.max(1,Math.floor((now-startD)/864e5)+1);
   const len=plan.phase_length||60;
   document.getElementById("day-badge").textContent=`Day ${Math.min(dayN,len)} / ${len}`;
-  if(dayN>=len && !plan._phaseCelebrated){
-    plan._phaseCelebrated = true;
-    lsSet("plan", plan);
-    celebrate("phase");
-    toast(phase.toUpperCase()+" phase complete");
-  }
   const wkData=nutlog[week]||{};
   animateNum(document.getElementById("d-log"), wkData.c??0, {decimals:0, duration:500});
   animateNum(document.getElementById("d-prot"), wkData.p??0, {decimals:0, duration:500});
@@ -3299,14 +3052,14 @@ function paintRest(){
   if(!activeBarWrap || restEndsAt==null) return;
   const remain = Math.max(0, Math.round((restEndsAt - Date.now())/1000));
   const timeEl = activeBarWrap.querySelector(".rest-bar-time");
-  const fillEl = activeBarWrap.querySelector(".rest-ring");
+  const fillEl = activeBarWrap.querySelector(".rest-bar-fill");
   if(!timeEl || !fillEl) return;
   const m=Math.floor(remain/60), s=remain%60;
   timeEl.textContent = m+":"+String(s).padStart(2,"0");
   const low = remain<=10 && remain>0;
   timeEl.className="rest-bar-time"+(low?" low":"");
-  fillEl.style.setProperty("--pct", (remain/TOTAL_SECS)*100);
-  fillEl.className="rest-ring"+(low?" low":"");
+  fillEl.style.width = ((remain/TOTAL_SECS)*100)+"%";
+  fillEl.className="rest-bar-fill"+(low?" low":"");
 
   if(remain<=0){
     if(!restChimed){ restChimed=true; playDone(); }
@@ -3338,7 +3091,6 @@ function getSetCount(s){const m=s.match(/^(\d+)×/);return m?parseInt(m[1]):3;}
 function getDefaultReps(s){const m=s.match(/×(\d+)/);return m?parseInt(m[1]):8;}
 
 function renderSetLogger(ex,ck){
-  const bw = isBodyweightExercise(ex.n);
   const numSets=getSetCount(ex.s),defReps=getDefaultReps(ex.s);
   const sug = suggestNext(ex);                      // {w, r, note}
   const existing=setLogs[ck]||[];
@@ -3348,7 +3100,7 @@ function renderSetLogger(ex,ck){
   let prefilled=false;
   existing.forEach(st=>{
     if(!st.done){
-      if(!bw && (st.w===""||st.w===null||st.w===undefined||+st.w===0)){ st.w = sug.w; prefilled=true; }
+      if(st.w===""||st.w===null||st.w===undefined||+st.w===0){ st.w = sug.w; prefilled=true; }
       if(st.r===""||st.r===null||st.r===undefined||+st.r===0){ st.r = sug.r; prefilled=true; }
     }
   });
@@ -3363,8 +3115,8 @@ function renderSetLogger(ex,ck){
   const hint=document.createElement("div");
   hint.className="set-hint";
   hint.innerHTML =
-    '<span class="hint-last">' + (lastTxt || (bw ? "First time — enter your reps" : "First time — enter your working weight")) + '</span>' +
-    (sug.note && !bw ? '<span class="hint-sug '+(sug.tone||"")+'">'+sug.note+'</span>' : '');
+    '<span class="hint-last">' + (lastTxt || "First time — enter your working weight") + '</span>' +
+    (sug.note ? '<span class="hint-sug '+(sug.tone||"")+'">'+sug.note+'</span>' : '');
   wrap.appendChild(hint);
 
   const chipsHtml = exStatusChips(ex);
@@ -3375,22 +3127,20 @@ function renderSetLogger(ex,ck){
     wrap.appendChild(chipRow);
   }
 
-  const hdr=document.createElement("div");hdr.className="set-hdr"+(bw?" bw-only":"");
-  hdr.innerHTML = bw
-    ? `<span>#</span><span>Reps</span><span>Tag</span><span></span>`
-    : `<span>#</span><span>Weight</span><span>Reps</span><span>Tag</span><span></span>`;
+  const hdr=document.createElement("div");hdr.className="set-hdr";
+  hdr.innerHTML=`<span>#</span><span>Weight</span><span>Reps</span><span>Tag</span><span></span>`;
   wrap.appendChild(hdr);
   const rows=document.createElement("div");rows.className="set-rows";
   existing.forEach((st,si)=>{
-    const row=document.createElement("div");row.className="set-row"+(bw?" bw-only":"");
+    const row=document.createElement("div");row.className="set-row";
     const tag = st.tag || "";
     row.innerHTML=`<div class="set-num">${si+1}</div>
-      ${bw ? "" : `<input class="set-input" type="number" step="2.5" placeholder="lb" value="${st.w||""}" data-si="${si}" data-field="w"/>`}
+      <input class="set-input" type="number" step="2.5" placeholder="lb" value="${st.w||""}" data-si="${si}" data-field="w"/>
       <input class="set-input" type="number" placeholder="reps" value="${st.r||""}" data-si="${si}" data-field="r"/>
       <button class="set-tag-btn ${tag}" data-si="${si}" title="${TAG_LABEL[tag]||'Working set'}">${TAG_ICON[tag]||"–"}</button>
       <button class="set-done-btn${st.done?" done":""}" data-si="${si}">✓</button>`;
     const restBar=document.createElement("div");restBar.className="rest-bar-wrap";
-    restBar.innerHTML=`<div class="rest-bar-top2"><div class="rest-ring-wrap"><div class="rest-ring" style="--pct:100"></div><div class="rest-ring-inner"><div class="rest-bar-time">2:00</div></div></div><div class="rest-bar-info"><div class="rest-bar-label">Rest</div><button class="rest-bar-skip">Skip rest</button></div></div>`;
+    restBar.innerHTML=`<div class="rest-bar-top"><div class="rest-bar-label">Rest</div><div class="rest-bar-time">2:00</div></div><div class="rest-bar-track"><div class="rest-bar-fill" style="width:100%"></div></div><button class="rest-bar-skip">Skip rest</button>`;
     restBar.querySelector(".rest-bar-skip").addEventListener("click",stopTimer);
     row._restBar=restBar;
     const frag=document.createDocumentFragment();frag.appendChild(row);frag.appendChild(restBar);rows.appendChild(frag);
@@ -3563,9 +3313,7 @@ document.getElementById("l-save").addEventListener("click",async()=>{
   renderLifts();renderDash();renderGoals();renderProgress();
   const allForLift=liftLogs.filter(l=>l.name===name),newE=e1rm(w,r);
   const prevBest=allForLift.length>1?Math.max(...allForLift.slice(0,-1).map(l=>e1rm(l.w,l.r))):0;
-  const isPR=newE>prevBest&&prevBest>0;
-  toast(isPR?"New PR — "+newE+" e1RM":"Saved");
-  if(isPR) celebrate("pr");
+  toast(newE>prevBest&&prevBest>0?"New PR — "+newE+" e1RM":"Saved");
 });
 
 // ── SETTINGS ──────────────────────────────────────────
@@ -3578,13 +3326,11 @@ function loadSettingsForm(){
   document.getElementById("t-pro").value=targets.pro||"";
   document.getElementById("t-fat").value=targets.fat||"";
   document.getElementById("t-carb").value=targets.carb||"";
-  document.getElementById("t-steps").value = targets.steps || 10000;
   applyPhase(plan.phase||"cut");
 }
 document.querySelectorAll(".ph-btn").forEach(btn=>{
   btn.addEventListener("click",async()=>{
     plan.phase=btn.dataset.phase;
-    plan._goalCelebrated=false; plan._phaseCelebrated=false;
     lsSet("plan",plan);
     applyPhase(plan.phase);renderDash();toast("Switched to "+plan.phase.toUpperCase());
   });
@@ -3594,7 +3340,6 @@ document.getElementById("p-save").addEventListener("click",async()=>{
   plan.start_weight=parseFloat(document.getElementById("p-sw").value);
   plan.goal_weight=parseFloat(document.getElementById("p-gw").value);
   plan.phase_length=parseInt(document.getElementById("p-len").value)||60;
-  plan._goalCelebrated=false; plan._phaseCelebrated=false;
   document.getElementById("plan-saving").textContent="Saving...";
   lsSet("plan",plan);
   week = computeCurrentWeek();
@@ -3603,13 +3348,8 @@ document.getElementById("p-save").addEventListener("click",async()=>{
   renderDash();
 });
 document.getElementById("t-save").addEventListener("click",async()=>{
-  targets={cal:+document.getElementById("t-cal").value||2264,
-           pro:+document.getElementById("t-pro").value||199,
-           fat:+document.getElementById("t-fat").value||75,
-           carb:+document.getElementById("t-carb").value||199,
-           steps:+document.getElementById("t-steps").value||10000};
+  targets={cal:+document.getElementById("t-cal").value||2264,pro:+document.getElementById("t-pro").value||199,fat:+document.getElementById("t-fat").value||75,carb:+document.getElementById("t-carb").value||199};
   lsSet("targets",targets);
-  renderSteps();
   toast("Targets saved");
 });
 document.getElementById("nl-save").addEventListener("click",async()=>{
@@ -3845,83 +3585,7 @@ document.getElementById("dash-wi-save").addEventListener("click", async () => {
   renderRecalNudge();
   renderDash();
   toast("Weight logged");
-
-  // one-time celebration the day the goal is actually reached (cut/bulk only —
-  // maintain has no directional target)
-  const gwNow = (plan.goal_weight!=null && !isNaN(plan.goal_weight)) ? +plan.goal_weight : null;
-  const phaseNow = plan.phase || "cut";
-  if(gwNow!=null && phaseNow!=="maintain" && !plan._goalCelebrated){
-    const reached = phaseNow==="bulk" ? w>=gwNow : w<=gwNow;
-    if(reached){
-      plan._goalCelebrated = true;
-      lsSet("plan", plan);
-      celebrate("goal");
-      toast("Goal weight reached");
-    }
-  }
 });
-
-
-// ── DAILY STEPS ──────────────────────────────────────────────────────────────
-let steps = [];        // [{d:"2026-09-02", n:8421}]
-
-function stepGoal(){ return Math.max(1, +(targets.steps || 10000)); }
-function stepsOn(d){ const e=(steps||[]).find(x=>x.d===d); return e ? e.n : 0; }
-
-function logSteps(n){
-  const d = today();
-  const existing = steps.find(e => e.d === d);
-  if (existing) existing.n = n;
-  else steps.push({id:"s"+Date.now(), d, n});
-  steps = steps.sort((a,b)=>a.d.localeCompare(b.d)).slice(-400);
-  lsSet("steps", steps);
-}
-
-function renderSteps(){
-  const row = document.getElementById("steps-row");
-  if(!row) return;
-  const goal = stepGoal();
-  const n = stepsOn(today());
-
-  const fill = document.getElementById("steps-fill");
-  if(fill) fill.style.width = Math.min(100, n/goal*100) + "%";
-
-  const todayEl = document.getElementById("steps-today");
-  if(todayEl){
-    todayEl.innerHTML = n
-      ? '<b>'+n.toLocaleString()+'</b> of '+goal.toLocaleString()+
-        (n>=goal ? ' <span class="hit">· goal hit</span>' : '')
-      : "No steps logged today";
-  }
-
-  // a seven-day average is more useful than any single day
-  const avgEl = document.getElementById("steps-avg");
-  if(avgEl){
-    const cutoff = new Date(); cutoff.setDate(cutoff.getDate()-6);
-    const iso = cutoff.toISOString().split("T")[0];
-    const recent = (steps||[]).filter(e => e.d >= iso && e.n > 0);
-    avgEl.innerHTML = recent.length
-      ? '7-day avg <b>'+Math.round(recent.reduce((s,e)=>s+e.n,0)/recent.length).toLocaleString()+'</b>'
-      : "";
-  }
-}
-
-(function wireSteps(){
-  const btn = document.getElementById("prog-st-save");
-  const inp = document.getElementById("prog-st-w");
-  if(!btn || !inp) return;
-  const save = () => {
-    const n = parseInt(inp.value, 10);
-    if (isNaN(n) || n < 0) return;
-    if (n > 200000) { toast("That looks too high — check the number"); return; }
-    logSteps(n);
-    inp.value = "";
-    renderPSteps();
-    toast(n >= stepGoal() ? "Step goal hit" : "Steps logged");
-  };
-  btn.addEventListener("click", save);
-  inp.addEventListener("keydown", e => { if(e.key === "Enter") save(); });
-})();
 
 // ── DASHBOARD WORKOUT (mirrors workout tab, shares state) ─────────────────────
 document.getElementById("dash-wk-prev").addEventListener("click", () => {
@@ -4088,8 +3752,6 @@ function calcTrainingStreak(){
 function renderStreaks(){
   const ws=calcWeighInStreak();
   const ts=calcTrainingStreak();
-  checkStreakMilestone("weigh", ws);
-  checkStreakMilestone("train", ts);
 
   const wIcon=document.getElementById("streak-weigh-icon");
   const tIcon=document.getElementById("streak-train-icon");
@@ -4265,35 +3927,6 @@ function animateProgressBar(pct) {
 // number count-up for KPI values
 // ── NUMBER ANIMATION ENGINE ───────────────────────────────────────────────
 // animates any element's numeric text from its current value to a target
-// odometer-style renderer: splits a formatted number string into per-character
-// spans so only the digits that actually changed play a roll-in animation.
-// el.textContent still reads correctly afterward — the getter aggregates child spans.
-function renderOdometer(el, str){
-  const chars = str.split("");
-  const prev = el._odoChars;
-  if(prev && prev.length===chars.length && el.childNodes.length===chars.length){
-    for(let i=0;i<chars.length;i++){
-      if(prev[i]===chars[i]) continue;
-      const span = el.childNodes[i];
-      span.textContent = chars[i];
-      if(/[0-9]/.test(chars[i])){
-        span.classList.remove("odo-flip"); void span.offsetWidth; span.classList.add("odo-flip");
-      }
-    }
-  } else {
-    el.textContent = "";
-    const frag = document.createDocumentFragment();
-    chars.forEach(c=>{
-      const span=document.createElement("span");
-      span.className = "odo-ch"+(/[0-9]/.test(c)?" odo-digit odo-flip":"");
-      span.textContent = c;
-      frag.appendChild(span);
-    });
-    el.appendChild(frag);
-  }
-  el._odoChars = chars;
-}
-
 function animateNum(el, target, opts={}) {
   if (!el || target === null || target === undefined || isNaN(target)) return;
   const {
@@ -4309,7 +3942,7 @@ function animateNum(el, target, opts={}) {
   const parsed = parseFloat(String(el.textContent).replace(/[^0-9.\-]/g, ""));
   const from = isNaN(parsed) ? 0 : parsed;
   if (from === target) {                        // nothing to animate
-    renderOdometer(el, prefix + (sign && target > 0 ? "+" : "") + target.toFixed(decimals) + suffix);
+    el.textContent = prefix + (sign && target > 0 ? "+" : "") + target.toFixed(decimals) + suffix;
     return;
   }
 
@@ -4319,11 +3952,11 @@ function animateNum(el, target, opts={}) {
     const ease = 1 - Math.pow(1 - p, 3);        // ease-out cubic
     const val = from + (target - from) * ease;
     const shown = val.toFixed(decimals);
-    renderOdometer(el, prefix + (sign && val > 0 ? "+" : "") + shown + suffix);
+    el.textContent = prefix + (sign && val > 0 ? "+" : "") + shown + suffix;
     if (p < 1) el._numRaf = requestAnimationFrame(step);
     else {
       el._numRaf = null;
-      renderOdometer(el, prefix + (sign && target > 0 ? "+" : "") + target.toFixed(decimals) + suffix);
+      el.textContent = prefix + (sign && target > 0 ? "+" : "") + target.toFixed(decimals) + suffix;
       el.classList.remove("num-settle"); void el.offsetWidth; el.classList.add("num-settle");
     }
   }
@@ -4442,65 +4075,21 @@ function closeWorkoutOverlay() {
   updateDashSubtitles();
 }
 
-document.getElementById("wo-close").addEventListener("click", attemptCloseWorkout);
+document.getElementById("wo-close").addEventListener("click", closeWorkoutOverlay);
 
-// Swipe down to close — but only from the header.
-//
-// This used to listen on the whole overlay, which meant any downward drag
-// closed the workout. Scrolling UP through your exercises is a downward
-// drag, so the session kept exiting mid-set. Now the gesture has to start
-// on the header, has to be a deliberate distance, and has to be mostly
-// vertical rather than an accidental diagonal.
+// swipe down to close
 (function () {
-  const overlay = document.getElementById("workout-overlay");
-  const header  = overlay ? overlay.querySelector(".wo-header") : null;
-  if (!header) return;
-
-  let startY = 0, startX = 0, startT = 0, tracking = false;
-
-  header.addEventListener("touchstart", e => {
-    if (e.touches.length !== 1) return;
-    startY = e.touches[0].clientY;
-    startX = e.touches[0].clientX;
-    startT = Date.now();
-    tracking = true;
+  const el = document.getElementById("workout-overlay");
+  let startY = 0;
+  el.addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener("touchend", e => {
+    if (e.changedTouches[0].clientY - startY > 90) closeWorkoutOverlay();
   }, { passive: true });
-
-  header.addEventListener("touchend", e => {
-    if (!tracking) return;
-    tracking = false;
-    const dy = e.changedTouches[0].clientY - startY;
-    const dx = Math.abs(e.changedTouches[0].clientX - startX);
-    const dt = Date.now() - startT;
-    // far enough down, more vertical than horizontal, and not a slow drag
-    if (dy > 120 && dy > dx * 2 && dt < 800) attemptCloseWorkout();
-  }, { passive: true });
-
-  header.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
 })();
-
-// Closing mid-session asks first, so a mis-tap doesn't lose your place.
-function attemptCloseWorkout() {
-  const day = getDays().find(d => d.key === activeDayKey);
-  let logged = 0, total = 0;
-  if (day) {
-    (day.exs || []).forEach((ex, xi) => {
-      const ck = "w" + week + "-" + day.key + "-" + xi;
-      const sets = setLogs[ck] || [];
-      sets.forEach(s => { total++; if (s && s.done) logged++; });
-    });
-  }
-  // nothing logged, or everything finished — just close
-  if (logged === 0 || (total > 0 && logged === total)) { closeWorkoutOverlay(); return; }
-  if (confirm("Leave this workout? " + logged + " set" + (logged === 1 ? "" : "s") +
-              " already logged — they're saved either way.")) {
-    closeWorkoutOverlay();
-  }
-}
 
 function renderActiveWorkout(day) {
   document.getElementById("wo-title").textContent = day.label;
-  document.getElementById("wo-subtitle").textContent = "Week " + week;
+  document.getElementById("wo-subtitle").textContent = "Week " + week + "  ·  Swipe down to exit";
 
   const host = document.getElementById("wo-body");
   host.innerHTML = "";
@@ -4663,41 +4252,10 @@ function renderAddList(){
   const allowed = musclesForDay(addTargetDay);
   let exs = [];
   if (addModalSearch){
-    // Match loosely. Typing "toes to bar" should find "Toes-to-Bar", and
-    // "db snatch" should find the dumbbell one — people don't type hyphens.
-    const norm = s => String(s||"").toLowerCase()
-      .replace(/[—–-]/g," ")        // hyphens and dashes become spaces
-      .replace(/[^a-z0-9 ]/g,"")    // drop punctuation
-      .replace(/\s+/g," ").trim();
-
-    const ALIAS = {
-      "db":"dumbbell", "bb":"barbell", "kb":"kettlebell",
-      "ttb":"toes to bar", "t2b":"toes to bar",
-      "c2b":"chest to bar", "hspu":"handstand push up",
-      "ohs":"overhead squat", "sdhp":"sumo deadlift high pull",
-      "du":"double under", "mu":"muscle up", "rdl":"romanian deadlift",
-      "ohp":"overhead press", "bp":"bench press", "cardio":"run",
-    };
-    // strip common endings so "running", "squats" and "curls" all match
-    const stem = w => w
-      .replace(/ing$/,"")      // running -> runn
-      .replace(/([a-z])\1$/,"$1")  // runn -> run
-      .replace(/s$/,"");       // squats -> squat
-
-    // expand each word, so "db snatch" becomes "dumbbell snatch"
-    const words = norm(addModalSearch).split(" ").filter(Boolean)
-      .flatMap(w => (ALIAS[w] || w).split(" "))
-      .map(w => w.length > 3 ? stem(w) : w);
-
-    const seen = new Set();
+    // search only within groups valid for this day
     allowed.forEach(mg=>{
       (EXERCISE_LIBRARY[mg]||[]).forEach(ex=>{
-        const name = norm(ex.n);
-        // every word typed has to appear somewhere in the name
-        if (words.length && words.every(w => name.includes(w)) && !seen.has(ex.n)){
-          seen.add(ex.n);
-          exs.push({...ex, mg});
-        }
+        if (ex.n.toLowerCase().includes(addModalSearch)) exs.push({...ex, mg});
       });
     });
   } else {
@@ -4895,77 +4453,6 @@ function hiDPI(canvas, cssH){
   return {ctx, W, H};
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-//  CHART SCRUBBING — drag/tap a trend chart to inspect a specific point.
-//  Charts stay canvas-based; scrub just re-invokes each chart's own draw()
-//  with a hover index so the crosshair renders using identical math.
-// ═══════════════════════════════════════════════════════════════════════
-
-// same width math as hiDPI, but callable before any frame has drawn —
-// used to build the scrub hit-test points independent of rAF timing.
-function chartCssWidth(canvas){
-  const host = canvas.parentElement;
-  let W = 320;
-  if(host){
-    const cs = getComputedStyle(host);
-    W = (host.clientWidth || 320)
-        - (parseFloat(cs.paddingLeft)||0)
-        - (parseFloat(cs.paddingRight)||0);
-  }
-  return W>0 ? W : 320;
-}
-
-function ensureScrubTip(){
-  let tip = document.getElementById("chart-scrub-tip");
-  if(!tip){
-    tip = document.createElement("div");
-    tip.id = "chart-scrub-tip";
-    tip.className = "chart-scrub-tip";
-    document.body.appendChild(tip);
-  }
-  return tip;
-}
-
-// canvas._draw(prog, hoverIdx) and canvas._scrubPoints must be set by the
-// chart's own render function before this does anything useful.
-function wireChartScrub(canvas){
-  if(!canvas || canvas._scrubWired) return;
-  canvas._scrubWired = true;
-  canvas.classList.add("scrubbable");
-  const tip = ensureScrubTip();
-  let dragging = false, lastIdx = null;
-
-  const nearestIdx = (relX) => {
-    const pts = canvas._scrubPoints;
-    if(!pts || !pts.length) return null;
-    let best=0, bd=Infinity;
-    pts.forEach((p,i)=>{ const d=Math.abs(p.x-relX); if(d<bd){bd=d;best=i;} });
-    return best;
-  };
-  const show = (clientX, clientY) => {
-    if(!canvas._draw || !canvas._scrubPoints || !canvas._scrubPoints.length) return;
-    const rect = canvas.getBoundingClientRect();
-    const idx = nearestIdx(clientX - rect.left);
-    if(idx==null) return;
-    if(idx !== lastIdx){ if(navigator.vibrate) navigator.vibrate(5); lastIdx = idx; }
-    canvas._draw(1, idx);
-    const p = canvas._scrubPoints[idx];
-    tip.textContent = p.label + " · " + p.valueStr;
-    tip.classList.add("on");
-    tip.style.left = Math.min(window.innerWidth-8, Math.max(8, clientX)) + "px";
-    tip.style.top = rect.top + "px";
-  };
-  const hide = () => {
-    dragging=false; lastIdx=null;
-    tip.classList.remove("on");
-    if(canvas._draw) canvas._draw(1, null);
-  };
-
-  canvas.addEventListener("pointerdown", e=>{ dragging=true; show(e.clientX, e.clientY); });
-  canvas.addEventListener("pointermove", e=>{ if(!dragging) return; e.preventDefault(); show(e.clientX, e.clientY); });
-  ["pointerup","pointerleave","pointercancel"].forEach(ev=>canvas.addEventListener(ev, hide));
-}
-
 // ── 1. SUMMARY STRIP ────────────────────────────────────────────────────
 function renderPSummary(){
   const host = document.getElementById("psum-grid");
@@ -5020,7 +4507,6 @@ function renderPSummary(){
 function renderPWeightChart(){
   const canvas = document.getElementById("pw-canvas");
   if(!canvas) return;
-  wireChartScrub(canvas);
   const sorted = [...weighins].sort((a,b)=>a.d.localeCompare(b.d));
   const sub = document.getElementById("pw-sub");
 
@@ -5029,7 +4515,6 @@ function renderPWeightChart(){
     ctx.fillStyle=themeInk().sub; ctx.font="12px -apple-system,sans-serif"; ctx.textAlign="center";
     ctx.fillText("Log 2+ weigh-ins to see your trend", W/2, H/2);
     if(sub) sub.textContent="";
-    canvas._draw=null; canvas._scrubPoints=null;
     return;
   }
 
@@ -5049,7 +4534,7 @@ function renderPWeightChart(){
   let mn=Math.min(...all), mx=Math.max(...all);
   const padY=(mx-mn)*0.12||1; mn-=padY; mx+=padY;
 
-  function draw(prog, hoverIdx){
+  animateDraw("weight", 900, (prog)=>{
     const {ctx,W,H} = hiDPI(canvas,150);
     const X = t => pad.l + ((t-t0)/span)*(W-pad.l-pad.r);
     const Y = v => pad.t + ((mx-v)/(mx-mn))*(H-pad.t-pad.b);
@@ -5125,31 +4610,7 @@ function renderPWeightChart(){
     ctx.fillStyle=themeInk().sub; ctx.font="9px -apple-system,sans-serif";
     ctx.textAlign="left";  ctx.fillText(sorted[0].d.slice(5).replace("-","/"), pad.l, H-6);
     ctx.textAlign="right"; ctx.fillText(sorted[sorted.length-1].d.slice(5).replace("-","/"), W-pad.r, H-6);
-
-    // scrub crosshair
-    if(hoverIdx!=null && sorted[hoverIdx]){
-      const p=sorted[hoverIdx];
-      const x=X(new Date(p.d).getTime()), y=Y(+p.w);
-      ctx.save();
-      ctx.setLineDash([3,3]); ctx.strokeStyle=INK.sub; ctx.lineWidth=1;
-      ctx.beginPath(); ctx.moveTo(x,pad.t); ctx.lineTo(x,H-pad.b); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
-      ctx.fillStyle=INK.dot; ctx.fill();
-      ctx.lineWidth=2.5; ctx.strokeStyle="#10b981"; ctx.stroke();
-      ctx.restore();
-    }
-  }
-
-  animateDraw("weight", 900, (prog)=>draw(prog,null));
-  canvas._draw = draw;
-  const csw = chartCssWidth(canvas);
-  const Xs = t => pad.l + ((t-t0)/span)*(csw-pad.l-pad.r);
-  canvas._scrubPoints = sorted.map(p=>({
-    x: Xs(new Date(p.d).getTime()),
-    label: p.d.slice(5).replace("-","/"),
-    valueStr: (+p.w).toFixed(1)+" lb"
-  }));
+  });
 
   const diff = vals[vals.length-1]-vals[0];
   if(sub){
@@ -5178,9 +4639,8 @@ function strengthSeries(name){
 // every exercise with any strength history, from either source
 function strengthLifts(){
   const names = new Set();
-  (liftLogs||[]).forEach(l=>{ if(!isBodyweightExercise(l.name)) names.add(l.name); });
+  (liftLogs||[]).forEach(l=>names.add(l.name));
   Object.keys(exSessions||{}).forEach(n=>{
-    if(isBodyweightExercise(n)) return;   // e1RM is meaningless at bodyweight (w=0) — tracked via reps instead
     if((exSessions[n]||[]).some(s=>s && s.e1rm!=null)) names.add(n);
   });
   return [...names];
@@ -5332,15 +4792,12 @@ function renderPVolume(){
   const empty=document.getElementById("pv-empty");
   const sub=document.getElementById("pv-sub");
   if(!canvas) return;
-  wireChartScrub(canvas);
   const byWeek = computeWeeklyVolume();
   const weeks = Object.keys(byWeek).map(Number).sort((a,b)=>a-b);
 
   if(!weeks.length){
     canvas.style.display="none"; empty.style.display="block";
-    if(sub) sub.textContent="";
-    canvas._draw=null; canvas._scrubPoints=null;
-    return;
+    if(sub) sub.textContent=""; return;
   }
   canvas.style.display="block"; empty.style.display="none";
 
@@ -5351,7 +4808,7 @@ function renderPVolume(){
   const pad={l:38,r:8,t:10,b:18};
   const mx=Math.max(...series.map(s=>s.v),1);
 
-  function draw(prog, hoverIdx){
+  animateDraw("volume", 800, (prog)=>{
     const {ctx,W,H}=hiDPI(canvas,120);
     const bw=(W-pad.l-pad.r)/series.length;
 
@@ -5372,9 +4829,8 @@ function renderPVolume(){
       if(h<=0) return;
       const x=pad.l+i*bw+bw*0.18, y=H-pad.b-h, wpx=bw*0.64;
       const g=ctx.createLinearGradient(0,y,0,H-pad.b);
-      const hovered = hoverIdx===i;
-      if(s.wk===week){ g.addColorStop(0,hovered?"#e9e0fe":"#c4b5fd"); g.addColorStop(1,"#7c3aed"); }
-      else { g.addColorStop(0,hovered?"rgba(167,139,250,.95)":"rgba(167,139,250,.75)"); g.addColorStop(1,"rgba(124,58,237,.35)"); }
+      if(s.wk===week){ g.addColorStop(0,"#c4b5fd"); g.addColorStop(1,"#7c3aed"); }
+      else { g.addColorStop(0,"rgba(167,139,250,.75)"); g.addColorStop(1,"rgba(124,58,237,.35)"); }
       ctx.fillStyle=g;
       const r=Math.min(3,wpx/2);
       ctx.beginPath();
@@ -5382,7 +4838,6 @@ function renderPVolume(){
       ctx.quadraticCurveTo(x,y,x+r,y);
       ctx.lineTo(x+wpx-r,y); ctx.quadraticCurveTo(x+wpx,y,x+wpx,y+r);
       ctx.lineTo(x+wpx,y+h); ctx.closePath(); ctx.fill();
-      if(hovered){ ctx.strokeStyle="#a78bfa"; ctx.lineWidth=1.5; ctx.stroke(); }
       if(series.length<=12){
         ctx.fillStyle=s.wk===week?"#a78bfa":themeInk().sub;
         ctx.font=(s.wk===week?"bold ":"")+"8px -apple-system,sans-serif";
@@ -5390,109 +4845,11 @@ function renderPVolume(){
         ctx.fillText("W"+s.wk, x+wpx/2, H-5);
       }
     });
-  }
-
-  animateDraw("volume", 800, (prog)=>draw(prog,null));
-  canvas._draw = draw;
-  const csw = chartCssWidth(canvas);
-  const bwS = (csw-pad.l-pad.r)/series.length;
-  canvas._scrubPoints = series.map((s,i)=>({
-    x: pad.l+i*bwS+bwS*0.5,
-    label: "Week "+s.wk,
-    valueStr: (s.v>=1000?(s.v/1000).toFixed(1)+"k":s.v.toFixed(0))+" lb"
-  }));
+  });
 
   const total=series.reduce((a,s)=>a+s.v,0);
   const thisWk=byWeek[week]||0;
   if(sub) sub.textContent = (thisWk>=1000?(thisWk/1000).toFixed(1)+"k":thisWk.toFixed(0))+" lb this week";
-}
-
-// ── STEPS TREND ──────────────────────────────────────────────────────────
-function renderPSteps(){
-  renderSteps(); // today's bar + 7-day avg meta
-
-  const canvas=document.getElementById("ps-canvas");
-  const empty=document.getElementById("ps-empty");
-  const sub=document.getElementById("ps-sub");
-  if(!canvas) return;
-  wireChartScrub(canvas);
-
-  const goal = stepGoal();
-  const DAYS = 14;
-  const series = [];
-  for(let i=DAYS-1;i>=0;i--){
-    const dt=new Date(); dt.setDate(dt.getDate()-i);
-    const d=dt.toISOString().split("T")[0];
-    series.push({d, n:stepsOn(d)});
-  }
-  const logged = series.filter(s=>s.n>0);
-
-  if(!logged.length){
-    canvas.style.display="none"; if(empty) empty.style.display="block";
-    if(sub) sub.textContent="";
-    canvas._draw=null; canvas._scrubPoints=null;
-    return;
-  }
-  canvas.style.display="block"; if(empty) empty.style.display="none";
-
-  const pad={l:38,r:8,t:10,b:18};
-  const mx=Math.max(...series.map(s=>s.n), goal, 1);
-  const todayIso=today();
-
-  function draw(prog, hoverIdx){
-    const {ctx,W,H}=hiDPI(canvas,120);
-    const bw=(W-pad.l-pad.r)/series.length;
-
-    const INK=themeInk();
-    ctx.strokeStyle=INK.grid; ctx.lineWidth=1;
-    ctx.fillStyle=INK.sub; ctx.font="9px -apple-system,sans-serif"; ctx.textAlign="right";
-    for(let i=0;i<=2;i++){
-      const v=mx*(i/2), y=pad.t+((mx-v)/mx)*(H-pad.t-pad.b);
-      ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(W-pad.r,y); ctx.stroke();
-      ctx.fillText(v>=1000?(v/1000).toFixed(1)+"k":v.toFixed(0), pad.l-5, y+3);
-    }
-
-    // goal reference line
-    const gy=pad.t+((mx-goal)/mx)*(H-pad.t-pad.b);
-    ctx.setLineDash([3,3]);
-    ctx.strokeStyle="rgba(6,182,212,.5)"; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(pad.l,gy); ctx.lineTo(W-pad.r,gy); ctx.stroke();
-    ctx.setLineDash([]);
-
-    series.forEach((s,i)=>{
-      const delay=i/Math.max(series.length,1)*0.35;
-      const local=Math.max(0, Math.min(1,(prog-delay)/(1-delay||1)));
-      const h=(s.n/mx)*(H-pad.t-pad.b)*local;
-      if(h<=0) return;
-      const x=pad.l+i*bw+bw*0.18, y=H-pad.b-h, wpx=bw*0.64;
-      const g=ctx.createLinearGradient(0,y,0,H-pad.b);
-      const hovered = hoverIdx===i;
-      if(s.d===todayIso){ g.addColorStop(0,"#67e8f9"); g.addColorStop(1,"#0891b2"); }
-      else if(s.n>=goal){ g.addColorStop(0,hovered?"rgba(6,182,212,.95)":"rgba(6,182,212,.75)"); g.addColorStop(1,"rgba(8,145,178,.35)"); }
-      else { g.addColorStop(0,hovered?"rgba(148,163,184,.75)":"rgba(148,163,184,.55)"); g.addColorStop(1,"rgba(148,163,184,.25)"); }
-      ctx.fillStyle=g;
-      const r=Math.min(3,wpx/2);
-      ctx.beginPath();
-      ctx.moveTo(x,y+h); ctx.lineTo(x,y+r);
-      ctx.quadraticCurveTo(x,y,x+r,y);
-      ctx.lineTo(x+wpx-r,y); ctx.quadraticCurveTo(x+wpx,y,x+wpx,y+r);
-      ctx.lineTo(x+wpx,y+h); ctx.closePath(); ctx.fill();
-      if(hovered){ ctx.strokeStyle="#67e8f9"; ctx.lineWidth=1.5; ctx.stroke(); }
-    });
-  }
-
-  animateDraw("steps", 800, (prog)=>draw(prog,null));
-  canvas._draw = draw;
-  const csw = chartCssWidth(canvas);
-  const bwS = (csw-pad.l-pad.r)/series.length;
-  canvas._scrubPoints = series.map((s,i)=>({
-    x: pad.l+i*bwS+bwS*0.5,
-    label: s.d.slice(5).replace("-","/"),
-    valueStr: s.n.toLocaleString()+" steps"
-  }));
-
-  const avg = Math.round(logged.reduce((a,s)=>a+s.n,0)/logged.length);
-  if(sub) sub.textContent = avg.toLocaleString()+" avg / 14d";
 }
 
 // ── 5. CONSISTENCY HEATMAP ──────────────────────────────────────────────
@@ -5634,7 +4991,6 @@ function renderProgress(){
   }
   renderPSummary();
   renderPWeightChart();
-  renderPSteps();
   renderPStrength();
   renderPWod();
   renderPVolume();
@@ -5805,100 +5161,6 @@ function playSfx(name){
   if(!playViaWebAudio(name)) playViaElement(name);   // fall back if unsupported
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-//  MILESTONE CELEBRATIONS — PRs, goal weight, streak milestones, phase complete.
-//  Haptic + sound always fire; the particle burst is skipped under
-//  prefers-reduced-motion so the feedback stays felt/heard but not seen.
-// ═══════════════════════════════════════════════════════════════════════
-const CELEBRATE_COLORS = {
-  pr:     ["#f59f00","#fbbf24","#fde68a","#fff7d6"],
-  goal:   ["#10b981","#34d399","#6ee7b7","#d1fae5"],
-  streak: ["#ec4899","#f472b6","#fbcfe8","#fdf2f8"],
-  phase:  ["#3b82f6","#60a5fa","#93c5fd","#dbeafe"]
-};
-function celebrate(type){
-  if(navigator.vibrate){
-    navigator.vibrate(type==="phase" ? [40,60,40,60,90] : type==="pr" ? [20,40,20] : [25,50,25]);
-  }
-  playSfx(type==="goal"||type==="phase" ? "dayDone" : "exDone");
-  if(typeof REDUCED!=="undefined" && REDUCED) return;   // haptic + sound still landed
-
-  let host = document.getElementById("celebrate-canvas");
-  if(!host){
-    host = document.createElement("canvas");
-    host.id = "celebrate-canvas";
-    host.style.cssText = "position:fixed;inset:0;z-index:9999;pointer-events:none;width:100vw;height:100vh";
-    document.body.appendChild(host);
-  }
-  const dpr = Math.min(2, window.devicePixelRatio||1);
-  const vw = window.innerWidth, vh = window.innerHeight;
-  host.width = vw*dpr; host.height = vh*dpr;
-  const ctx = host.getContext("2d");
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.scale(dpr,dpr);
-
-  const colors = CELEBRATE_COLORS[type] || CELEBRATE_COLORS.pr;
-  const cx = vw/2, cy = vh*0.34;
-  const N = 80;
-  const particles = Array.from({length:N}, ()=>{
-    const ang = Math.random()*Math.PI - Math.PI; // spread across the top half
-    const speed = 4 + Math.random()*7;
-    return {
-      x: cx + (Math.random()-0.5)*60,
-      y: cy,
-      vx: Math.cos(ang)*speed,
-      vy: -Math.abs(Math.sin(ang)*speed) - 3,
-      g: 0.32 + Math.random()*0.14,
-      size: 4 + Math.random()*5,
-      rot: Math.random()*Math.PI*2,
-      vr: (Math.random()-0.5)*0.35,
-      color: colors[(Math.random()*colors.length)|0],
-      shape: Math.random()<0.5 ? "rect" : "circle"
-    };
-  });
-
-  if(host._raf) cancelAnimationFrame(host._raf);
-  const start = performance.now(), duration = 1500;
-  function frame(now){
-    const t = (now-start)/duration;
-    ctx.clearRect(0,0,vw,vh);
-    if(t>=1){ host._raf=null; return; }
-    const fade = Math.max(0, 1 - Math.pow(t,1.4));
-    particles.forEach(p=>{
-      p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.rot+=p.vr;
-      ctx.save();
-      ctx.globalAlpha = fade;
-      ctx.translate(p.x,p.y); ctx.rotate(p.rot);
-      ctx.fillStyle = p.color;
-      if(p.shape==="rect") ctx.fillRect(-p.size/2,-p.size*0.35,p.size,p.size*0.7);
-      else { ctx.beginPath(); ctx.arc(0,0,p.size*0.5,0,Math.PI*2); ctx.fill(); }
-      ctx.restore();
-    });
-    host._raf = requestAnimationFrame(frame);
-  }
-  host._raf = requestAnimationFrame(frame);
-}
-
-// crosses a streak milestone at most once per new personal best; seeds
-// silently on first-ever call so an existing streak doesn't fire on load.
-const STREAK_MILESTONES = [7,14,30,60,100,180,365];
-function checkStreakMilestone(kind, value){
-  const key = kind==="weigh" ? "_msWeigh" : "_msTrain";
-  if(plan[key]==null){
-    plan[key] = STREAK_MILESTONES.filter(m=>m<=value).pop() || 0;
-    lsSet("plan", plan);
-    return;
-  }
-  const prevBest = plan[key];
-  const hit = STREAK_MILESTONES.filter(m=>m<=value && m>prevBest).pop();
-  if(hit){
-    plan[key] = hit;
-    lsSet("plan", plan);
-    celebrate("streak");
-    toast(hit+"-day streak");
-  }
-}
-
 // keep the old call sites working
 function chirp(freq, dur, vol){
   if(freq >= 1000) playSfx("exDone");
@@ -5953,10 +5215,33 @@ let exHistory = {};
 let exSessions = {};
 const MAX_SESSIONS = 12;
 
+// Sessions must sit in the order they actually happened. `week` is the week
+// being VIEWED when the set was logged, so logging into an earlier week today
+// used to file a new session before an older one — which silently inverted
+// stall detection and could trigger a deload that was not earned.
+function cmpSession(a,b){
+  const da=(a&&a.date)||"", db=(b&&b.date)||"";
+  if(da && db && da!==db) return da < db ? -1 : 1;
+  return ((a&&a.week)||0) - ((b&&b.week)||0);
+}
+
+// One-time repair for history written by the old week-ordered sort.
+function repairSessionOrder(){
+  let fixed=0;
+  Object.keys(exSessions||{}).forEach(n=>{
+    const arr=exSessions[n];
+    if(!Array.isArray(arr)||arr.length<2) return;
+    const before=arr.map(s=>s&&s.date).join("|");
+    const sorted=arr.slice().sort(cmpSession);
+    if(sorted.map(s=>s&&s.date).join("|")!==before){ exSessions[n]=sorted; fixed++; }
+  });
+  if(fixed){ lsSet("exSessions", exSessions); console.info("Reordered "+fixed+" exercise histories by date"); }
+  return fixed;
+}
+
 function recordSession(exName, sets, week){
   if(!exName) return;
-  const bw = isBodyweightExercise(exName);
-  const done=(sets||[]).filter(s=>s&&s.done&&(bw||(parseFloat(s.w)||0)>0)&&(parseInt(s.r)||0)>0);
+  const done=(sets||[]).filter(s=>s&&s.done&&(parseFloat(s.w)||0)>0&&(parseInt(s.r)||0)>0);
   if(!done.length) return;
 
   // only untagged + failure sets count as working sets;
@@ -5986,7 +5271,7 @@ function recordSession(exName, sets, week){
   // one entry per week — replace if the same week is logged again
   const i = exSessions[exName].findIndex(s=>s.week===week);
   if(i>=0) exSessions[exName][i]=entry; else exSessions[exName].push(entry);
-  exSessions[exName] = exSessions[exName].sort((a,b)=>a.week-b.week).slice(-MAX_SESSIONS);
+  exSessions[exName] = exSessions[exName].sort(cmpSession).slice(-MAX_SESSIONS);
   lsSet("exSessions", exSessions);
 
   // keep the simple history in sync (used by the hint line)
@@ -6146,7 +5431,6 @@ function lastTimeText(exName){
   if(!arr.length) return "";
   const h = arr[arr.length-1];
   const setStr = h.sets.map(s=>s.r + (s.tag ? s.tag.toLowerCase() : "")).join(", ");
-  if(isBodyweightExercise(exName)) return "Last: "+setStr+" reps  ·  W"+h.week;
   return "Last: "+h.topW+" lb × "+setStr+"  ·  W"+h.week;
 }
 
@@ -6342,6 +5626,33 @@ function actualRateLbWk(){
   return +((num/den)*7).toFixed(2);   // lb per week (negative = losing)
 }
 
+// Has the phase actually finished? Either the goal is met or the clock ran out.
+// Without this the engine keeps prescribing a deficit forever.
+function phaseStatus(tw){
+  const phase = plan.phase || "cut";
+  const gw = (plan.goal_weight!=null && !isNaN(plan.goal_weight)) ? +plan.goal_weight : null;
+  let goalHit = false;
+  if(gw!=null && tw!=null){
+    if(phase==="cut")  goalHit = tw <= gw;
+    if(phase==="bulk") goalHit = tw >= gw;
+  }
+  let daysIn = null, timeUp = false;
+  if(plan.start_date){
+    daysIn = Math.floor((Date.now()-new Date(plan.start_date).getTime())/864e5);
+    timeUp = daysIn >= (plan.phase_length||60);
+  }
+  return {goalHit, timeUp, daysIn, goalWeight:gw, done: goalHit||timeUp};
+}
+
+// Maintenance calories implied by what has actually been happening:
+// current intake plus whatever deficit produced the observed rate.
+function impliedMaintenance(){
+  const actual = actualRateLbWk();
+  const cur = targets.cal || 2264;
+  if(actual==null) return null;
+  return Math.round((cur - actual*500)/10)*10;
+}
+
 // the rate we want, as lb/week, given phase and current weight
 function targetRateLbWk(tw){
   const phase = plan.phase || "cut";
@@ -6367,8 +5678,32 @@ function buildRecalibration(){
   if(tw==null || actual==null) return null;
 
   const phase = plan.phase || "cut";
-  const target = targetRateLbWk(tw);
   const cur = targets.cal || 2264;
+
+  // Phase complete: stop prescribing a deficit. Hand back a maintenance
+  // recommendation and ask for a decision instead of grinding calories down.
+  const ps = phaseStatus(tw);
+  if(ps.done && phase!=="maintain"){
+    const maint = impliedMaintenance() || cur;
+    let newCal = Math.max(RECAL_MIN_CALS, Math.min(maint, cur + RECAL_MAX_STEP));
+    newCal = Math.round(newCal/5)*5;
+    const newPro = Math.round(tw * 1.0);
+    const newFat = Math.round(tw * 0.35);
+    let newCarb = Math.round((newCal - (newPro*4 + newFat*9))/4);
+    if(newCarb < 50) newCarb = 50;
+    return {
+      trend: tw, actual, target: 0, pctWk: +((tw?Math.abs(actual)/tw:0)*100).toFixed(2),
+      curCal: cur, newCal, adjust: cur-newCal,
+      newPro, newFat, newCarb, floored:false,
+      phaseDone:true, goalHit:ps.goalHit, timeUp:ps.timeUp,
+      goalWeight:ps.goalWeight, maintEstimate:maint,
+      verdict: ps.goalHit ? "Goal reached — phase complete" : "Phase window is over",
+      tone:"good",
+      dataPoints: weighins.filter(p=>new Date(p.d).getTime()>=Date.now()-RECAL_WINDOW_DAYS*864e5).length
+    };
+  }
+
+  const target = targetRateLbWk(tw);
 
   // ~500 kcal/day ≈ 1 lb/week. Positive delta = eating too much for the goal.
   let adjust = Math.round(((actual - target) * 500) / 10) * 10;
@@ -6483,6 +5818,16 @@ function renderRecalCard(){
         ' <b class="arr">→</b> <b>'+r.newCarb+' g</b></span></div>'+
     '</div>'+
 
+    (r.phaseDone
+      ? '<div class="recal-note good">'+
+        (r.goalHit
+          ? 'You hit your goal of '+r.goalWeight+' lb — trend is '+r.trend.toFixed(1)+' lb.'
+          : 'Your '+(plan.phase_length||60)+'-day phase is over.')+
+        ' These numbers move you to maintenance (about '+r.maintEstimate+
+        ' kcal, worked out from your own rate of loss), not a deeper deficit. '+
+        'Set a new phase in Settings when you have decided what is next.</div>'
+      : '')+
+
     (r.floored
       ? '<div class="recal-note warn">Held at the '+RECAL_MIN_CALS+
         ' kcal floor — the maths asked for less, which is not a sensible target. '+
@@ -6494,7 +5839,7 @@ function renderRecalCard(){
         ' weigh-ins — more data makes this more reliable.</div>'
       : '')+
 
-    '<button class="btn" id="recal-apply" style="margin-top:12px">Apply New Targets</button>'+
+    '<button class="btn" id="recal-apply" style="margin-top:12px">'+(r.phaseDone?'Move to Maintenance':'Apply New Targets')+'</button>'+
     '<button class="btn ghost" id="recal-skip" style="margin-top:8px">Keep Current Targets</button>';
 
   const ap=document.getElementById("recal-apply");
@@ -6532,8 +5877,6 @@ document.getElementById("recal-nudge-btn").addEventListener("click", ()=>{
 // ═══════════════════════════════════════════════════════════════════════
 const THEMES = [
   {id:"paper",    name:"Paper",    desc:"Light mode",        sw:["#f4f5f7","#ffffff","#059669"]},
-  {id:"rose",     name:"Rose",     desc:"Deep pink",         sw:["#120910","#231121","#ec4899"]},
-  {id:"blossom",  name:"Blossom",  desc:"Soft pink, light",  sw:["#fdf4f8","#ffffff","#db2777"]},
   {id:"midnight", name:"Midnight", desc:"Deep navy-black",   sw:["#080a10","#13161f","#10b981"]},
   {id:"carbon",   name:"Carbon",   desc:"Neutral, no cast",  sw:["#0b0b0c","#171718","#10b981"]},
   {id:"graphite", name:"Graphite", desc:"Softer warm grey",  sw:["#14151a","#212329","#10b981"]},
@@ -7100,7 +6443,8 @@ function renderWodLogger(ex, ck){
       bb ? "Best "+(isScaled?"scaled":"Rx")+": "+bb.label+"  ·  "+bb.date.slice(5).replace("-","/") : "";
     if(res.pr){
       wrap.classList.remove("wod-pr"); void wrap.offsetWidth; wrap.classList.add("wod-pr");
-      celebrate("pr");
+      playSfx("exDone");
+      if(navigator.vibrate) navigator.vibrate([25,50,25]);
       toast("New PR on "+ex.n);
     } else {
       toast("Result saved");
@@ -7480,7 +6824,7 @@ document.getElementById("qwod-save").addEventListener("click", ()=>{
   renderDash(); updateDashSubtitles();
   if(document.getElementById("tab-progress").classList.contains("on")) renderProgress();
   toast(res.pr ? "New PR on "+name : "Logged "+name);
-  if(res.pr) celebrate("pr");
+  if(res.pr){ playSfx("exDone"); if(navigator.vibrate) navigator.vibrate([25,50,25]); }
 });
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -7528,6 +6872,14 @@ document.getElementById("mode-select").addEventListener("change", (e)=>{
   renderThemePicker();
 });
 
+// ── SERVICE WORKER ────────────────────────────────────
+// Registered last so a cache failure can never block the app booting.
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW registration failed", e));
+  });
+}
+
 // ── BOOT ──────────────────────────────────────────────
 (async()=>{
   try {
@@ -7538,6 +6890,7 @@ document.getElementById("mode-select").addEventListener("change", (e)=>{
     if(as) as.style.display = "none";
     if(ma) ma.style.display = "block";
     loadDataLocal();
+    repairSessionOrder();          // one-time fix for history saved in week order
     await loadWorkoutConfig();
     week = computeCurrentWeek();
     renderDash();
@@ -7570,54 +6923,6 @@ document.getElementById("mode-select").addEventListener("change", (e)=>{
     console.error("Boot error:", err);
   }
 })();
-</script>
-<script>
-/* offline support — registers quietly, and the app is unaffected if it fails */
-if ("serviceWorker" in navigator) {
-  addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(e =>
-      console.warn("Offline support unavailable:", e));
-  });
-}
-</script>
-<script>
-
-// ═══════════════════════════════════════════════════════════════════════
-//  WEIGHT — a few behaviours CSS can't do on its own
-// ═══════════════════════════════════════════════════════════════════════
-const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// cards stagger in rather than all landing at once.
-// Only ever the visible page, or the count runs away across hidden tabs.
-function staggerCards(){
-  if(REDUCED) return;
-  const page=document.querySelector(".page.on");
-  if(!page) return;
-  const cards=[...page.querySelectorAll(".fcard,.pcard,.dash-card,.hero-card")]
-    .filter(c=>c.offsetParent !== null);          // skip anything hidden
-  cards.forEach((c,i)=>{
-    c.style.animation="none";
-    void c.offsetWidth;                            // restart the animation
-    c.style.animation="";
-    c.style.animationDelay = Math.min(i,6)*45 + "ms";
-  });
-}
-document.querySelectorAll(".tab").forEach(t=>
-  t.addEventListener("click",()=>setTimeout(staggerCards,30)));
-addEventListener("load",()=>setTimeout(staggerCards,60));
-
-// the overlay should feel like it has mass on the way out too
-(function weightyOverlay(){
-  const ov=document.getElementById("workout-overlay");
-  const close=document.getElementById("wo-close");
-  if(!ov || !close || REDUCED) return;
-  const orig=close.onclick;
-  close.addEventListener("click", ()=>{
-    ov.classList.add("closing");
-    setTimeout(()=>ov.classList.remove("closing"), 400);
-  }, true);
-})();
-
 </script>
 </body>
 </html>

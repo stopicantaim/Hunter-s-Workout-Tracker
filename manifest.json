@@ -1,7 +1,7 @@
 {
   "name": "GROWTH",
   "short_name": "GROWTH",
-  "description": "Workout tracker with progression, rest timers, steps and progress charts.",
+  "description": "Workout tracker with progression, rest timers and progress charts.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
