@@ -4022,6 +4022,39 @@ let activeDayKey = null;
 let woTimerInterval = null;
 let woStartTime = null;
 
+// How long the app may go unseen before a running workout counts as abandoned.
+// A pocketed phone between sets is normal and must NOT reset the timer; leaving
+// the gym must. So the test is how long we were AWAY, not how long ago the
+// workout started — otherwise a two-hour absence reads as a two-hour workout.
+const WO_AWAY_LIMIT_MS = 15 * 60 * 1000;   // 15 min unseen = you left
+const WO_MAX_SESSION_MS = 4 * 3600 * 1000; // backstop for a timer left running
+let woBeatInterval = null;
+
+// Stamp "the app was alive at this moment" so a later return can measure the gap.
+function woBeat(){
+  const t = lsGet("woTimer");
+  if(t && t.startedAt){ t.lastBeat = Date.now(); lsSet("woTimer", t); }
+}
+
+// Should this saved workout be thrown away rather than resumed?
+function woAbandoned(saved){
+  if(!saved || !saved.startedAt) return false;
+  const now = Date.now();
+  if(now - (saved.lastBeat || saved.startedAt) > WO_AWAY_LIMIT_MS) return true;
+  if(now - saved.startedAt > WO_MAX_SESSION_MS) return true;
+  // a workout from an earlier day is never today's workout
+  return new Date(saved.startedAt).toDateString() !== new Date(now).toDateString();
+}
+
+// Drop a stale workout. Set logs are saved separately, so only the clock is lost.
+function discardStaleWorkout(){
+  lsSet("woTimer", null);
+  woStartTime = null;
+  clearInterval(woTimerInterval); woTimerInterval = null;
+  const el = document.getElementById("wo-timer");
+  if(el) el.textContent = "0:00";
+}
+
 function paintWoTimer(){
   const el = document.getElementById("wo-timer");
   if (!el || !woStartTime) return;
@@ -4035,15 +4068,19 @@ function paintWoTimer(){
 function startWoTimer(resumeFrom) {
   // resumeFrom lets an interrupted session pick up where it really was
   woStartTime = resumeFrom || Date.now();
-  lsSet("woTimer", {startedAt: woStartTime, day: activeDayKey});
+  lsSet("woTimer", {startedAt: woStartTime, day: activeDayKey, lastBeat: Date.now()});
   clearInterval(woTimerInterval);
   paintWoTimer();
   woTimerInterval = setInterval(paintWoTimer, 1000);
+  clearInterval(woBeatInterval);
+  woBeatInterval = setInterval(woBeat, 20000);
 }
 
 function stopWoTimer() {
   clearInterval(woTimerInterval);
   woTimerInterval = null;
+  clearInterval(woBeatInterval);
+  woBeatInterval = null;
   woStartTime = null;
   lsSet("woTimer", null);
   const el = document.getElementById("wo-timer");
@@ -4058,8 +4095,9 @@ function openDayWorkout(day) {
   setTimeout(() => overlay.classList.remove("entering"), 300);
   document.body.style.overflow = "hidden";
   const saved = lsGet("woTimer");
-  const resume = (saved && saved.day === day.key && (Date.now()-saved.startedAt) < 4*3600*1000)
-    ? saved.startedAt : null;
+  if(woAbandoned(saved)) lsSet("woTimer", null);
+  const fresh = lsGet("woTimer");
+  const resume = (fresh && fresh.day === day.key) ? fresh.startedAt : null;
   startWoTimer(resume);
   renderActiveWorkout(day);
 }
@@ -5475,14 +5513,27 @@ function resumeTimers(){
   // workout timer
   const wt = lsGet("woTimer");
   const overlayOpen = !document.getElementById("workout-overlay").classList.contains("hidden");
+  if(woAbandoned(wt)){
+    discardStaleWorkout();
+    if(overlayOpen){
+      closeWorkoutOverlay();
+      toast("Workout timed out — your logged sets were kept");
+    }
+    return;
+  }
   if(wt && wt.startedAt && overlayOpen){
     woStartTime = wt.startedAt;
     if(!woTimerInterval) woTimerInterval=setInterval(paintWoTimer,1000);
     paintWoTimer();
+    woBeat();
   }
 }
 
-document.addEventListener("visibilitychange", () => { if(!document.hidden) resumeTimers(); });
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden) woBeat();   // record when we left
+  else resumeTimers();            // and check the gap on return
+});
+window.addEventListener("pagehide", woBeat);
 window.addEventListener("focus", resumeTimers);
 window.addEventListener("pageshow", resumeTimers);
 
@@ -6911,12 +6962,8 @@ if("serviceWorker" in navigator){
     renderRecalCard();
     renderRecalNudge();
     renderLB();
-    // if a workout was left running, restore its elapsed time when reopened
-    const savedWo = lsGet("woTimer");
-    if(savedWo && savedWo.startedAt){
-      const mins = Math.floor((Date.now()-savedWo.startedAt)/60000);
-      if(mins > 240) lsSet("woTimer", null);   // stale, older than 4h — discard
-    }
+    // drop a workout left running from a previous session or an earlier day
+    if(woAbandoned(lsGet("woTimer"))) lsSet("woTimer", null);
     updateDbStatus();
     updateDashSubtitles();
   } catch(err) {
