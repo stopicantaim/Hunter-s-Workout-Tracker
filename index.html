@@ -1442,6 +1442,290 @@ body:not(.t-paper) .wod-hist-tag.pr{background:#2d1f00;color:#fbbf24}
 /* mode-driven visibility */
 body.mode-lifting .crossfit-only{display:none !important}
 body.mode-crossfit .lifting-only{display:none !important}
+
+/* ══════════════════════════════════════════════════════════════════════
+   INSTRUMENT — dashboard
+   A training log reads like a register, not a feed: numbers in fixed
+   columns, hairlines instead of boxes, and colour reserved for state.
+   Numerals are set in the platform's monospace face. That is deliberate:
+   this app is used offline in a gym, and a webfont is a network request
+   and a render delay before you can see what to lift.
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  --hair:#191d26;          /* separator */
+  --rule:#272e3b;          /* structural rule */
+  --readout:#ffffff;       /* numerals sit brighter than prose */
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+body.t-paper, body.t-blossom{ --hair:#e3e1d8; --rule:#c9c6ba; --readout:#14161c; }
+
+/* every number in the dashboard is tabular so columns line up */
+#tab-dash .num,
+#tab-dash .day-done,
+#tab-dash .ins-val{
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+}
+
+/* ── readout ─────────────────────────────────────────────────────────── */
+#tab-dash .hero-card{
+  background:var(--card);
+  border:1px solid var(--hair);
+  border-radius:3px;
+  padding:0;
+  margin-top:10px;
+  overflow:hidden;
+}
+.ins-head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  padding:14px 16px 10px;
+}
+.ins-label{ font-size:12px; color:var(--sub); letter-spacing:0 }
+.ins-weight{
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:52px; line-height:.92; font-weight:600;
+  color:var(--readout); letter-spacing:-.035em;
+}
+.ins-unit{ font-size:17px; color:var(--sub); margin-left:6px; letter-spacing:0 }
+
+/* three metrics on one strict grid — the point is that they align */
+.ins-metrics{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--hair);
+}
+.ins-metric{ padding:11px 16px; border-right:1px solid var(--hair) }
+.ins-metric:last-child{ border-right:0 }
+.ins-k{ font-size:11px; color:var(--sub); margin-bottom:3px }
+.ins-val{ font-size:16px; color:var(--text); font-weight:600 }
+.ins-val.pos{ color:var(--ph) }
+
+.ins-spark{ border-top:1px solid var(--hair); padding:10px 0 0 }
+.ins-foot{
+  display:flex; justify-content:space-between;
+  padding:6px 16px 11px; font-size:11px; color:var(--sub);
+}
+
+/* weight entry — a field, not a pill */
+.ins-entry{ display:flex; gap:0; border-top:1px solid var(--hair) }
+#tab-dash #dash-wi-w{
+  flex:1; background:transparent; border:0; border-radius:0;
+  padding:13px 16px; color:var(--text); font-size:15px;
+  font-family:var(--mono);
+}
+#tab-dash #dash-wi-w::placeholder{ color:var(--sub); font-family:-apple-system,sans-serif }
+#tab-dash #dash-wi-save{
+  border:0; border-left:1px solid var(--hair); border-radius:0;
+  background:transparent; color:var(--ph);
+  padding:0 20px; font-size:13px; font-weight:600;
+}
+#tab-dash #dash-wi-save:active{ background:var(--ph-bg) }
+
+/* ── week rule ───────────────────────────────────────────────────────── */
+#tab-dash .dash-wk-mini{
+  display:flex; align-items:center; gap:12px;
+  margin:22px 0 10px; padding:0;
+  background:none; border:0;
+}
+#tab-dash .dash-wk-mini::after{
+  content:""; flex:1; height:1px; background:var(--rule);
+}
+#tab-dash .dash-wk-mini .wk-label{
+  font-size:12px; color:var(--text); font-weight:600; letter-spacing:0;
+}
+
+/* ── day register: hairline rows, no colour but state ────────────────── */
+#tab-dash .day-block{
+  margin:0; border:0; border-bottom:1px solid var(--hair);
+  border-radius:0; overflow:visible; position:relative;
+}
+#tab-dash .day-block:first-child{ border-top:1px solid var(--hair) }
+
+/* the one piece of colour: a rule that fills as the day gets done */
+#tab-dash .day-block::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom,
+    var(--ph) 0, var(--ph) calc(var(--prog,0) * 100%),
+    var(--mute) calc(var(--prog,0) * 100%), var(--mute) 100%);
+  opacity:.9;
+}
+#tab-dash .day-hdr,
+#tab-dash .day-hdr.push, #tab-dash .day-hdr.pull, #tab-dash .day-hdr.upper,
+#tab-dash .day-hdr.arms, #tab-dash .day-hdr.cardio{
+  background:transparent; color:var(--text);
+  font-size:13px; font-weight:500; letter-spacing:0; text-transform:none;
+  padding:15px 14px 15px 18px;
+}
+#tab-dash .day-block.selected .day-hdr{ background:var(--card2) }
+#tab-dash .day-hdr.selected-hdr{ outline:0 }
+#tab-dash .day-done{
+  font-size:13px; color:var(--sub); font-weight:500;
+}
+#tab-dash .day-block[data-complete="1"] .day-done{ color:var(--ph) }
+#tab-dash .day-chevron{ color:var(--sub); font-size:15px }
+
+/* start button — a rule-bounded action, not a lozenge */
+#tab-dash .day-start-btn{
+  border-radius:2px; font-size:13px; letter-spacing:0;
+  text-transform:none; font-weight:600;
+}
+
+/* trim the rounding everywhere on this tab */
+#tab-dash .card, #tab-dash .wk-jump, #tab-dash .quick-wod-btn,
+#tab-dash .recal-nudge, #tab-dash .dash-accord{
+  border-radius:3px;
+}
+#tab-dash .dash-accord{ border-color:var(--hair) }
+
+
+/* ── second pass: proportion and restraint ───────────────────────────── */
+#tab-dash .ins-weight{ display:flex; align-items:baseline; gap:0 }
+#tab-dash .ins-val{ font-size:15px; white-space:nowrap; letter-spacing:-.01em }
+#tab-dash .ins-metric{ padding:11px 13px }
+#tab-dash .ins-k{ font-size:10.5px }
+
+/* goal progress: a filament, not a slab */
+#tab-dash .hero-prog-track{
+  height:2px; background:var(--mute); border-radius:0; margin:0;
+}
+#tab-dash .prog-fill{ border-radius:0; box-shadow:none }
+
+/* state marker reads as a status, not a badge */
+#tab-dash .band-pill{
+  border:0; background:none; padding:0;
+  font-size:11px; font-weight:600; color:var(--sub);
+}
+#tab-dash .ins-foot{ align-items:baseline; gap:10px }
+#tab-dash .ins-foot .num{ color:var(--sub) }
+
+/* the exercise register is the page's spine — give it a frame, not a card */
+#tab-dash .dash-accord{
+  background:none; border:0; border-top:1px solid var(--rule);
+  border-radius:0; margin-top:0; padding:0;
+}
+#tab-dash .dacc-hdr{ padding:14px 0 12px; background:none }
+#tab-dash .dacc-title{ font-size:12px; font-weight:600; color:var(--sub); letter-spacing:0 }
+#tab-dash .dacc-body{ padding:0 }
+#tab-dash .plan-chip{
+  border-radius:2px; border:1px solid var(--hair); background:none;
+  padding:11px 13px; margin-bottom:12px;
+}
+#tab-dash .plan-chip-name{ font-size:13px; font-weight:500; letter-spacing:0 }
+#tab-dash .plan-chip-btn{
+  border-radius:2px; font-size:12px; font-weight:600;
+  border:1px solid var(--ph-border); background:none; color:var(--ph);
+  padding:6px 11px;
+}
+
+/* week control sits on its own rule */
+#tab-dash .dash-wk-mini .wk-btn{
+  width:26px; height:26px; border-radius:2px; font-size:15px;
+  background:none; border:1px solid var(--hair); color:var(--sub);
+}
+#tab-dash .wk-jump{
+  border-radius:2px; background:none; border:1px solid var(--hair);
+  color:var(--sub); font-size:12px; font-weight:500; padding:9px;
+}
+#tab-dash .this-week-chip{
+  border-radius:2px; border:1px solid var(--ph-border); background:none;
+  color:var(--ph); font-size:10.5px; font-weight:600; padding:3px 7px;
+}
+
+/* count reads as a fraction, not a chip */
+#tab-dash .day-done{
+  background:none; border:0; padding:0; border-radius:0;
+  font-size:13px; letter-spacing:.02em;
+}
+
+
+/* ── final pass ──────────────────────────────────────────────────────── */
+#tab-dash .ins-foot{ justify-content:space-between }
+#tab-dash .ins-foot [hidden]{ display:none }
+#tab-dash .hero-prog-track{ margin-top:0 }
+#tab-dash .ins-spark{ padding-top:14px }
+#tab-dash .spark-labels{ padding:0 16px; font-size:11px; color:var(--sub) }
+/* streaks are a quiet readout, not a trophy */
+#tab-dash .hero-streaks{ gap:14px; opacity:.75 }
+#tab-dash .streak-num{ font-size:13px; color:var(--sub); font-weight:500 }
+#tab-dash .streak-flame{ font-size:11px; color:var(--mute) }
+
+
+/* ── the working screen: what he reads between sets ──────────────────── */
+#tab-dash .day-body{ padding-left:18px }
+
+#tab-dash .day-start-btn{
+  background:none; border:1px solid var(--ph); color:var(--ph);
+  box-shadow:none; font-weight:600; font-size:14px; letter-spacing:0;
+  padding:12px; border-radius:2px;
+}
+#tab-dash .day-start-btn:active{ background:var(--ph-bg); transform:none }
+
+#tab-dash .ex-row{
+  background:none; border-top:1px solid var(--hair); border-radius:0;
+}
+#tab-dash .ex-name{ font-size:14px; font-weight:600; letter-spacing:-.01em }
+
+/* state chips: a word and a colour, no capsule */
+#tab-dash .ex-chip{
+  border:0; background:none; padding:0; border-radius:0;
+  font-size:11px; font-weight:600; letter-spacing:0; text-transform:none;
+  margin-right:12px;
+}
+#tab-dash .ex-chip.range{ color:var(--sub) }
+#tab-dash .ex-chip.up{ color:var(--ph) }
+#tab-dash .ex-chip.down,
+#tab-dash .ex-chip.stall{ color:#e0912f }
+#tab-dash .ex-chip.deload,
+#tab-dash .ex-chip.drop{ color:#8b93c4 }
+#tab-dash .ex-chip.fail{ color:#e06c6c }
+#tab-dash .ex-chips{ gap:0; padding:0 0 9px }
+
+/* the set grid is the heart of it — numbers in fixed columns */
+#tab-dash .sets-hdr, #tab-dash .set-hdr{
+  font-size:10.5px; color:var(--sub); letter-spacing:0; text-transform:none;
+}
+#tab-dash .set-input{
+  background:none; border:1px solid var(--hair); border-radius:2px;
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:15px; color:var(--text); text-align:center; padding:9px 4px;
+}
+#tab-dash .set-input:focus{ border-color:var(--ph); outline:none }
+#tab-dash .set-done-btn{
+  border-radius:2px; border:1px solid var(--rule); width:32px; height:32px;
+}
+#tab-dash .set-done-btn.done{ border-color:var(--ph) }
+
+/* feel + substitute: quiet controls */
+#tab-dash .rpe-btn{
+  background:none; border:1px solid var(--hair); border-radius:2px;
+  font-size:12px; font-weight:500; letter-spacing:0;
+}
+#tab-dash .rpe-btn.on.easy  { background:none; border-color:var(--ph);  color:var(--ph) }
+#tab-dash .rpe-btn.on.right { background:none; border-color:#4a7fd4;    color:#7aa7e8 }
+#tab-dash .rpe-btn.on.hard  { background:none; border-color:#8a6220;    color:#e0912f }
+#tab-dash .rpe-btn.on.failed{ background:none; border-color:#8a3535;    color:#e06c6c }
+#tab-dash .sub-btn, #tab-dash .add-ex-btn{
+  background:none; border:1px dashed var(--hair); border-radius:2px;
+  color:var(--sub); font-size:12px; font-weight:500; letter-spacing:0;
+}
+/* the "last time" line is reference, not a headline */
+#tab-dash .hint-line, #tab-dash .ex-hint{ font-size:11.5px; color:var(--sub) }
+
+
+/* the prescription is the most important text on the screen — make it
+   legible rather than loud; the capsule was doing the shouting */
+#tab-dash .hint-sug{
+  border:0; background:none !important; padding:0; border-radius:0;
+  font-size:12px; font-weight:600; letter-spacing:0; text-transform:none;
+}
+#tab-dash .hint-sug.up    { color:var(--ph) }
+#tab-dash .hint-sug.hold,
+#tab-dash .hint-sug.new   { color:var(--sub) }
+#tab-dash .hint-sug.down  { color:#e06c6c }
+#tab-dash .hint-sug.deload{ color:#8b93c4 }
+#tab-dash .set-hd, #tab-dash .set-row-hdr, #tab-dash .sets-head,
+#tab-dash .set-row.hdr, #tab-dash .set-row:first-child{ letter-spacing:0 }
+
 </style>
 </head>
 <body class="t-paper phase-cut">
@@ -1498,48 +1782,55 @@ body.mode-crossfit .lifting-only{display:none !important}
 
       <!-- HERO CARD: weight + weigh-in + streak + progress -->
       <div class="hero-card">
-        <div class="hero-top">
+        <div class="ins-head">
           <div style="min-width:0">
-            <div class="hero-label">Current Weight</div>
-            <div class="hero-weight" id="d-wt">—</div>
-            <div class="hero-sub" id="d-lost">—</div>
-            <div class="hero-meta">
-              <span>Goal <b id="d-goal">—</b></span>
-              <span class="hero-dot">·</span>
-              <span id="d-rate">—</span>
-            </div>
+            <div class="ins-label">Current weight</div>
+            <div class="ins-weight"><span id="d-wt">—</span><span class="ins-unit">lb</span></div>
           </div>
           <div class="hero-streaks">
             <div class="hero-streak">
               <span class="streak-flame" id="streak-weigh-icon">–</span>
-              <span class="streak-num" id="streak-weigh-num">0</span>
+              <span class="streak-num num" id="streak-weigh-num">0</span>
             </div>
             <div class="hero-streak">
               <span class="streak-flame" id="streak-train-icon">–</span>
-              <span class="streak-num" id="streak-train-num">0</span>
+              <span class="streak-num num" id="streak-train-num">0</span>
             </div>
           </div>
         </div>
-        <div class="hero-wi">
-          <input type="number" step="0.1" id="dash-wi-w" class="hero-wi-input" placeholder="Log today's weight"/>
-          <button class="hero-wi-btn" id="dash-wi-save">Log</button>
+
+        <div class="ins-metrics">
+          <div class="ins-metric">
+            <div class="ins-k">Goal</div>
+            <div class="ins-val" id="d-goal">—</div>
+          </div>
+          <div class="ins-metric">
+            <div class="ins-k">Change</div>
+            <div class="ins-val pos" id="d-lost">—</div>
+          </div>
+          <div class="ins-metric">
+            <div class="ins-k">Rate</div>
+            <div class="ins-val" id="d-rate">—</div>
+          </div>
         </div>
+
         <div class="hero-prog-track">
           <div class="prog-fill" id="d-fill" style="width:0%"></div>
         </div>
-        <div class="hero-prog-ends">
-          <span id="d-ps">—</span>
-          <span class="prog-pct" id="d-pct">0%</span>
-          <span id="d-pe">—</span>
-        </div>
 
-        <div class="hero-spark">
-          <div class="hero-spark-hdr">
-            <span class="band-pill" id="d-band">—</span>
-            <span class="hero-spark-range" id="spark-range"></span>
-          </div>
+        <div class="ins-spark">
           <canvas id="spark-canvas" class="spark-canvas" height="58"></canvas>
           <div class="spark-labels" id="spark-labels"></div>
+        </div>
+        <div class="ins-foot">
+          <span id="spark-range"></span>
+          <span><span class="num" id="d-pct">0%</span> to goal <span class="band-pill" id="d-band">—</span></span>
+          <span class="num" id="d-ps" hidden></span><span class="num" id="d-pe" hidden></span>
+        </div>
+
+        <div class="ins-entry">
+          <input type="number" step="0.1" id="dash-wi-w" class="hero-wi-input" placeholder="Log today's weight"/>
+          <button class="hero-wi-btn" id="dash-wi-save">Log</button>
         </div>
       </div>
 
@@ -1548,7 +1839,7 @@ body.mode-crossfit .lifting-only{display:none !important}
       <!-- 4. WEEK NAV — compact -->
       <div class="dash-wk-mini">
         <button class="wk-btn" id="dash-wk-prev" style="width:28px;height:28px;font-size:16px">‹</button>
-        <span class="wk-lbl" id="dash-wk-lbl" style="font-size:13px">Week 1</span>
+        <span class="wk-lbl wk-label" id="dash-wk-lbl">Week 1</span>
         <button class="wk-btn" id="dash-wk-next" style="width:28px;height:28px;font-size:16px">›</button>
       </div>
       <button class="wk-jump" id="wk-jump" style="display:none">Back to current week</button>
@@ -2862,7 +3153,7 @@ function renderDash(){
   const sorted=sortedW;
   const latest=sorted.at(-1);
   const cur=latest?+latest.w:sw;
-  animateNum(document.getElementById("d-wt"), cur, {decimals:1, suffix:" lb", duration:700});
+  animateNum(document.getElementById("d-wt"), cur, {decimals:1, duration:700});
   animateNum(document.getElementById("d-goal"), +gw, {decimals:1, suffix:" lb"});
   const diff=phase==="bulk"?cur-sw:sw-cur;
   const lostEl=document.getElementById("d-lost");
@@ -3615,6 +3906,9 @@ function renderDashWorkout() {
   // exercise days — collapsible, only one open at a time
   const host = document.getElementById("dash-workout-days"); host.innerHTML = "";
   getDays().forEach(day => {
+    // plan templates store labels upper-cased; show them as names
+    const dayLabel = String(day.label||"").replace(/[A-Za-z][A-Za-z']*/g,
+      w => w.length<=1 ? w : w[0].toUpperCase()+w.slice(1).toLowerCase());
     const total = day.exs.length;
     const done = day.exs.filter((_, i) => checks["w" + week + "-" + day.key + "-" + i]).length;
     const allDone = done === total && total > 0;
@@ -3622,9 +3916,12 @@ function renderDashWorkout() {
     block.className = "day-block" + (allDone ? " open" : ""); // auto-open completed days? no — start all closed
     block.className = "day-block";
 
+    block.style.setProperty("--prog", total ? (done/total) : 0);
+    block.dataset.complete = allDone ? "1" : "0";
+
     const hdr = document.createElement("div");
     hdr.className = "day-hdr " + day.cls;
-    hdr.innerHTML = "<span>" + day.label + "</span><div style='display:flex;align-items:center;gap:8px'><span class='day-done'>" + done + "/" + total + "</span><span class='day-chevron'>›</span></div>";
+    hdr.innerHTML = "<span>" + dayLabel + "</span><div style='display:flex;align-items:center;gap:8px'><span class='day-done'>" + done + "/" + total + "</span><span class='day-chevron'>›</span></div>";
     hdr.addEventListener("click", () => {
       const wasSelected = block.classList.contains("selected");
       host.querySelectorAll(".day-block").forEach(b => {
@@ -3644,7 +3941,7 @@ function renderDashWorkout() {
     // start button — shown when day is selected
     const startBar = document.createElement("div"); startBar.className = "day-start-bar";
     const startBtn = document.createElement("button"); startBtn.className = "day-start-btn";
-    startBtn.textContent = "Start " + day.label;
+    startBtn.textContent = "Start " + dayLabel.replace(/^Day \d+ · /,"");
     startBtn.addEventListener("click", (e) => { e.stopPropagation(); openDayWorkout(day); });
     startBar.appendChild(startBtn); block.appendChild(startBar);
 
@@ -3820,8 +4117,8 @@ function renderSparkline(){
   const trend=vals[vals.length-1]-vals[0];
   const lineCol=trend<=0?"#10b981":"#f59f00";
   const fillTop=trend<=0?"rgba(16,185,129,0.18)":"rgba(245,159,0,0.18)";
-  grad.addColorStop(0,fillTop);
-  grad.addColorStop(1,"rgba(0,0,0,0)");
+  grad.addColorStop(0,"rgba(0,0,0,0)");
+  grad.addColorStop(1,"rgba(0,0,0,0)");   // instrument trace: line only, no fill
 
   ctx.beginPath();
   ctx.moveTo(coords[0].x,coords[0].y);
@@ -5239,6 +5536,37 @@ function repRange(ex){
   return {lo:base, hi:base+3};                                   // 8 → 8-11
 }
 
+// ── assisted / counterweighted machines ─────────────────────────────────
+// On an assist machine the number on the stack is help, not load: less weight
+// means you are lifting more of yourself. Scored raw, a PR reads as a collapse
+// and the engine answers by handing you MORE help. So assisted work is scored
+// on effective load — your bodyweight minus the assist — which trends the right
+// way and is directly comparable to an unassisted rep.
+const ASSIST_RX = /assist/i;
+function isAssisted(exName){ return ASSIST_RX.test(exName||""); }
+
+// Bodyweight nearest a given date, so old sessions are not scored at today's weight.
+function bodyweightOn(dateStr){
+  if(!weighins || !weighins.length) return null;
+  const t = new Date(dateStr||today()).getTime();
+  let best=null, gap=Infinity;
+  for(const p of weighins){
+    const g = Math.abs(new Date(p.d).getTime() - t);
+    if(g < gap){ gap=g; best=p.w; }
+  }
+  return best;
+}
+
+// One number per session where HIGHER always means stronger.
+function sessScore(s, exName){
+  if(!s) return 0;
+  if(!isAssisted(exName)) return s.e1rm || 0;
+  const bw = bodyweightOn(s.date);
+  if(bw == null) return -(s.topW || 0);        // no weigh-ins: rank by least assist
+  const eff = Math.max(bw - (s.topW || 0), 0);
+  return e1rm(eff, s.minReps || 0);
+}
+
 function loadStep(wt, exName){
   if (wt <= 0) return 5;
   if (ISO_RX.test(exName||"")) return wt < 30 ? 2.5 : 5;
@@ -5331,9 +5659,9 @@ function setRPE(exName, week, value){
 // ── rolling trend over the last 3 sessions ──────────────────────────────
 function rollingTrend(exName){
   const arr=(exSessions[exName]||[]).filter(s=>!isDeloadWeek(s.week)).slice(-3);
-  if(arr.length<2) return {slope:0, avg: arr.length?arr[0].e1rm:0, n:arr.length};
-  const first=arr[0].e1rm, last=arr[arr.length-1].e1rm;
-  const avg=arr.reduce((a,s)=>a+s.e1rm,0)/arr.length;
+  if(arr.length<2) return {slope:0, avg: arr.length?sessScore(arr[0],exName):0, n:arr.length};
+  const first=sessScore(arr[0],exName), last=sessScore(arr[arr.length-1],exName);
+  const avg=arr.reduce((a,s)=>a+sessScore(s,exName),0)/arr.length;
   return {slope:(last-first)/(arr.length-1), avg:+avg.toFixed(1), n:arr.length};
 }
 
@@ -5345,7 +5673,7 @@ function stallCount(exName){
   let stalls=0;
   for(let i=arr.length-1;i>0;i--){
     const cur=arr[i], prev=arr[i-1];
-    const improved = cur.e1rm > prev.e1rm + 0.4;   // small tolerance
+    const improved = sessScore(cur,exName) > sessScore(prev,exName) + 0.4;   // small tolerance
     if(improved) break;
     stalls++;
   }
@@ -5359,6 +5687,7 @@ function isDeloadWeek(wk){ return wk>0 && wk % DELOAD_EVERY === 0; }
 // ── the recommendation ──────────────────────────────────────────────────
 // returns { w, r, note, tone }  tone: up | hold | down | deload | new
 function suggestNext(ex){
+  const asst  = isAssisted(ex.n);   // assist machine: progress means LESS weight
   const range = repRange(ex);
   const targetSets = getSetCount(ex.s);
   const phase = plan.phase || "cut";
@@ -5378,28 +5707,33 @@ function suggestNext(ex){
 
   // ── scheduled deload week ──
   if(isDeloadWeek(week)){
-    const dw = Math.max(loadStep(last.topW, ex.n), Math.round(last.topW*0.6/2.5)*2.5);
-    return { w: dw, r: range.lo, note: "deload week · 60%", tone:"deload" };
+    const dw = asst
+      ? Math.round((last.topW*1.4)/2.5)*2.5
+      : Math.max(loadStep(last.topW, ex.n), Math.round(last.topW*0.6/2.5)*2.5);
+    return { w: dw, r: range.lo,
+             note: asst ? "deload week · more assist" : "deload week · 60%", tone:"deload" };
   }
 
   // ── coming off a deload: resume the pre-deload working load ──
   if(isDeloadWeek(last.week) && !isDeloadWeek(week)){
     const prior = arr.filter(s=>!isDeloadWeek(s.week));
     if(prior.length){
-      const back = Math.max(...prior.map(s=>s.topW));
-      return { w: back, r: range.lo, note:"back to "+back+" lb after deload", tone:"up" };
+      const back = asst ? Math.min(...prior.map(s=>s.topW)) : Math.max(...prior.map(s=>s.topW));
+      return { w: back, r: range.lo,
+               note:"back to "+back+(asst?" lb assist":" lb")+" after deload", tone:"up" };
     }
   }
 
-  const stalls = stallCount(ex.n);
+const stalls = stallCount(ex.n);
   const trend  = rollingTrend(ex.n);
   const rpe    = last.rpe;
 
   // ── 3 stalls, or an outright failure, → back off 10% ──
   if(stalls >= 3 || rpe === "failed"){
-    const dw = Math.round((last.topW*0.9)/2.5)*2.5;
+    const dw = asst ? Math.round((last.topW*1.1)/2.5)*2.5 : Math.round((last.topW*0.9)/2.5)*2.5;
     return { w: dw, r: range.lo,
-             note: (rpe==="failed" ? "failed last time · " : "3 stalls · ") + "back off to "+dw,
+             note: (rpe==="failed" ? "failed last time · " : "3 stalls · ") +
+                   (asst ? "more assist, "+dw+" lb" : "back off to "+dw),
              tone:"down" };
   }
 
@@ -5427,8 +5761,9 @@ function suggestNext(ex){
   }
   if(rpe === "easy" && hitAllSets){
     const step = loadStep(last.topW, ex.n);
-    const nw = last.topW + step;
-    return { w:nw, r:range.lo, note:"felt easy · ↑ "+last.topW+" → "+nw, tone:"up" };
+    const nw = asst ? Math.max(last.topW - step, 0) : last.topW + step;
+    return { w:nw, r:range.lo,
+             note:(asst?"felt easy · ↓ assist ":"felt easy · ↑ ")+last.topW+" → "+nw, tone:"up" };
   }
 
   // ── taken to failure and still short of the range → hold, you are already maxed ──
@@ -5444,8 +5779,9 @@ function suggestNext(ex){
                note:"cut · hold "+last.topW+" lb (1 more clean session)", tone:"hold" };
     }
     const step = loadStep(last.topW, ex.n);
-    const nw = last.topW + step;
-    return { w:nw, r:range.lo, note:"↑ "+last.topW+" → "+nw+" lb", tone:"up" };
+    const nw = asst ? Math.max(last.topW - step, 0) : last.topW + step;
+    return { w:nw, r:range.lo,
+             note:(asst?"↓ assist ":"↑ ")+last.topW+" → "+nw+" lb", tone:"up" };
   }
 
   if(hitAllSets && belowTop){

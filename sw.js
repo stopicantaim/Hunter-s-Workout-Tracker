@@ -1,7 +1,7 @@
 /* GROWTH — offline support
    Bump CACHE when you upload a new index.html, or phones may keep serving
    the old one from cache. */
-const CACHE = "growth-v8";
+const CACHE = "growth-v9";
 const SHELL = [
   "./",
   "./index.html",
