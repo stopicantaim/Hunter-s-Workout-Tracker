@@ -1726,6 +1726,33 @@ body.t-paper, body.t-blossom{ --hair:#e3e1d8; --rule:#c9c6ba; --readout:#14161c;
 #tab-dash .set-hd, #tab-dash .set-row-hdr, #tab-dash .sets-head,
 #tab-dash .set-row.hdr, #tab-dash .set-row:first-child{ letter-spacing:0 }
 
+
+/* machine picker */
+#tab-dash .variant-box, .wo-overlay .variant-box{ padding:2px 0 8px }
+#tab-dash .swap-btn, .wo-overlay .swap-btn{
+  background:none; border:1px dashed var(--hair); border-radius:2px;
+  color:var(--sub); font-size:12px; font-weight:500; letter-spacing:0;
+  padding:8px 11px; width:100%; text-align:left;
+}
+#tab-dash .swap-btn.active, .wo-overlay .swap-btn.active{ border-style:solid; color:var(--text) }
+.variant-item{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; text-align:left; background:none; cursor:pointer;
+  border:1px solid var(--hair); border-radius:2px;
+  padding:10px 12px; margin-top:6px;
+}
+.variant-item.on{ border-color:var(--ph) }
+.variant-name{ font-size:13px; font-weight:500; color:var(--text) }
+.variant-item.on .variant-name{ color:var(--ph) }
+.variant-hist{
+  font-size:11px; color:var(--sub); margin-top:2px;
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+}
+.variant-scheme{
+  font-size:12px; color:var(--sub); flex-shrink:0;
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+}
+
 </style>
 </head>
 <body class="t-paper phase-cut">
@@ -3084,6 +3111,7 @@ function loadDataLocal(){
   exHistory  = lsGet("exHistory")  || {};
   exSessions = lsGet("exSessions") || {};
   exRPE      = lsGet("exRPE")      || {};
+  exVariant  = lsGet("exVariant")  || {};
 
   // Nothing is written on first run. A profile only gets a stored record once
   // the person actually completes setup or logs something — otherwise merely
@@ -3952,6 +3980,8 @@ function renderDashWorkout() {
       body.classList.add("settled");
     }
     day.exs.forEach((ex, i) => {
+      const baseEx = ex;                        // the slot as programmed
+      ex = resolveEx(ex, day.key, i);           // the machine he is on today
       const ck = "w" + week + "-" + day.key + "-" + i;
       const isDone = !!checks[ck];
       const sk = "dash-" + day.key + "-" + i;
@@ -3967,20 +3997,20 @@ function renderDashWorkout() {
         rm.textContent = "×";
         rm.style.cssText = "position:absolute;top:8px;right:46px";
         row.style.position = "relative";
-        rm.addEventListener("click", (e) => { e.stopPropagation(); removeAddedExercise(day.key, ex.n); });
+        rm.addEventListener("click", (e) => { e.stopPropagation(); removeAddedExercise(day.key, baseEx.n); });
         row.appendChild(rm);
       }
       if (isWod(ex)) row.appendChild(renderWodLogger(ex, ck));
       else if (day.cls !== "cardio") row.appendChild(renderSetLogger(ex, ck));
-      if (ex.subs && ex.subs.length) {
+      if (baseEx.subs && baseEx.subs.length) {
         const bar = document.createElement("div"); bar.className = "swap-bar";
         const sb2 = document.createElement("button"); sb2.className = "swap-btn" + (isOpen ? " active" : "");
-        sb2.textContent = isOpen ? "Hide substitutes" : "Substitute machines";
+        sb2.textContent = isOpen ? "Close" : "Machine · " + ex.n;
         sb2.addEventListener("click", (e) => { e.stopPropagation(); openSwap = isOpen ? null : sk; renderDashWorkout(); setTimeout(refreshOpenPanels,20); });
         bar.appendChild(sb2); row.appendChild(bar);
-        const box = document.createElement("div"); box.className = "swap-box" + (isOpen ? " open" : "");
-        box.innerHTML = "<div class='swap-title'>Substitute Options</div>" + ex.subs.map(s => "<div class='sub-item'><div><div class='sub-name'>" + s.n + "</div><div class='sub-why'>" + s.w + "</div></div><div class='sub-meta'>" + s.s + "<br>" + s.l + "</div></div>").join("");
-        row.appendChild(box);
+        row.appendChild(buildVariantPicker(baseEx, ex, day.key, i, isOpen, () => {
+          openSwap = null; renderDashWorkout(); setTimeout(refreshOpenPanels,20);
+        }));
       }
       body.appendChild(row);
     });
@@ -4463,6 +4493,8 @@ function renderActiveWorkout(day) {
 
   // exercises
   day.exs.forEach((ex, i) => {
+    const baseEx = ex;
+    ex = resolveEx(ex, day.key, i);
     const ck = "w" + week + "-" + day.key + "-" + i;
     const isDone = !!checks[ck];
     const sk = "wo-active-" + day.key + "-" + i;
@@ -4481,17 +4513,16 @@ function renderActiveWorkout(day) {
     if (isWod(ex)) row.appendChild(renderWodLogger(ex, ck));
     else if (day.cls !== "cardio") row.appendChild(renderSetLogger(ex, ck));
 
-    if (ex.subs && ex.subs.length) {
+    if (baseEx.subs && baseEx.subs.length) {
       const bar = document.createElement("div"); bar.className = "swap-bar";
       const sb2 = document.createElement("button");
       sb2.className = "swap-btn" + (isOpen ? " active" : "");
-      sb2.textContent = isOpen ? "Hide substitutes" : "Substitute machines";
+      sb2.textContent = isOpen ? "Close" : "Machine · " + ex.n;
       sb2.addEventListener("click", (e) => { e.stopPropagation(); openSwap = isOpen ? null : sk; renderActiveWorkout(day); });
       bar.appendChild(sb2); row.appendChild(bar);
-      const box = document.createElement("div");
-      box.className = "swap-box" + (isOpen ? " open" : "");
-      box.innerHTML = '<div class="swap-title">Substitute Options</div>' + ex.subs.map(s => '<div class="sub-item"><div><div class="sub-name">' + s.n + '</div><div class="sub-why">' + s.w + '</div></div><div class="sub-meta">' + s.s + '<br>' + s.l + '</div></div>').join("");
-      row.appendChild(box);
+      row.appendChild(buildVariantPicker(baseEx, ex, day.key, i, isOpen, () => {
+        openSwap = null; renderActiveWorkout(day);
+      }));
     }
     host.appendChild(row);
   });
@@ -5643,6 +5674,73 @@ function recordSession(exName, sets, week){
   // keep the simple history in sync (used by the hint line)
   exHistory[exName]={w:topW,r:minReps,sets:entry.sets,date:entry.date,completed:done.length};
   lsSet("exHistory", exHistory);
+}
+
+// ── machine variants ────────────────────────────────────────────────────
+// The same movement on a different machine is NOT the same load: 15 lb on a
+// cable stack is nothing like 15 lb of dumbbell. So variants share one row in
+// the plan but keep entirely separate histories, keyed by their own name.
+// Swapping machines re-points the row; it never merges the numbers.
+let exVariant = {};                       // "dayKey-index" -> variant name
+
+function variantKey(dayKey, i){ return dayKey + "-" + i; }
+
+// The picker shows each machine with its own last session, because that is
+// the thing you need to decide: the numbers do not carry across machines.
+function buildVariantPicker(baseEx, activeEx, dayKey, i, isOpen, onPick){
+  const box = document.createElement("div");
+  box.className = "swap-box variant-box" + (isOpen ? " open" : "");
+  if(!isOpen) return box;
+  const head = document.createElement("div");
+  head.className = "swap-title";
+  head.textContent = "Same movement, separate history";
+  box.appendChild(head);
+  variantsOf(baseEx).forEach(v => {
+    const on = v.n === activeEx.n;
+    const item = document.createElement("button");
+    item.className = "variant-item" + (on ? " on" : "");
+    item.innerHTML =
+      '<div class="variant-main">' +
+        '<div class="variant-name">' + v.n + '</div>' +
+        '<div class="variant-hist">' + variantSummary(v.n) + '</div>' +
+      '</div>' +
+      '<div class="variant-scheme">' + (v.s || "") + '</div>';
+    item.addEventListener("click", e => {
+      e.stopPropagation();
+      setVariant(dayKey, i, v.n, baseEx.n);
+      toast(v.n);
+      onPick();
+    });
+    box.appendChild(item);
+  });
+  return box;
+}
+
+function variantsOf(ex){
+  return [{n:ex.n, s:ex.s, l:ex.l, w:"as programmed"}].concat(ex.subs || []);
+}
+
+// the exercise this slot is actually set to today
+function resolveEx(ex, dayKey, i){
+  const want = exVariant[variantKey(dayKey, i)];
+  if(!want || want === ex.n) return ex;
+  const v = (ex.subs || []).find(s => s.n === want);
+  if(!v) return ex;                        // variant no longer offered
+  return Object.assign({}, ex, {n:v.n, s:v.s, l:v.l});
+}
+
+function setVariant(dayKey, i, name, baseName){
+  const k = variantKey(dayKey, i);
+  if(!name || name === baseName) delete exVariant[k]; else exVariant[k] = name;
+  lsSet("exVariant", exVariant);
+}
+
+// one line of history for the picker, so the choice is informed
+function variantSummary(name){
+  const arr = exSessions[name] || [];
+  if(!arr.length) return "no history yet";
+  const l = arr[arr.length-1];
+  return "last " + l.topW + " lb × " + l.minReps + " · W" + l.week;
 }
 
 // ── RPE store: { exName: {week, value} }  value: easy|right|hard|failed ──
